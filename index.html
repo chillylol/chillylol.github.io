@@ -1,0 +1,1538 @@
+<!doctype html><html lang="zh-CN"><meta charset=utf-8><meta name="viewport" content="width=device-width,initial-scale=1"><title>小冻营业中 · 小冻滑雪场</title>
+<link rel="stylesheet" href="playful.css">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#133752;--paper:#fff9e7;--orange:#fa653a}
+body{margin:0;color:var(--ink);font:16px system-ui,sans-serif;background:linear-gradient(#a4daec,#e4f6ee 68%,#ffe6b6);position:relative;isolation:isolate}
+#land{position:absolute;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none}
+header,main{width:min(1080px,90%);margin:auto;display:flex;align-items:center;justify-content:space-between}
+header{height:80px;font-weight:900;font-size:19px;letter-spacing:1px;border-bottom:1px solid #13375242}
+svg{vertical-align:middle;margin-right:10px}
+small{font: bold 13px system-ui;letter-spacing:1px}
+small:before{content:"";display:inline-block;background:#248269;border-radius:50%;width:9px;height:9px;margin-right:8px}
+main{min-height:calc(100svh - 124px);justify-content:space-around;padding:42px 0 66px}
+section{width:390px}
+h1{font:700 clamp(78px,7.2vw,96px)/1.05 Happy,serif;transform:rotate(-5deg);margin:0 0 36px -4px;letter-spacing:1px;text-shadow:2px 3px #fff9e7}
+em{color:#135baa;font-style:normal;position:relative}
+em:after{position:absolute;content:"";left:0;right:0;bottom:-8%;height:10%;background:var(--orange);clip-path:polygon(0 60%,30% 10%,72% 0,100% 52%,66% 43%,7% 98%)}
+p{margin:0 0 28px;font-weight:600;letter-spacing:.5px}
+section>div{display:grid;grid-template-columns:1fr 1fr;gap:14px 10px}
+label,button{display:flex;align-items:center;justify-content:center;font:700 16px system-ui;color:inherit;border:2px solid;border-radius:12px;background:var(--paper);height:56px}
+label{grid-column:1/-1;padding:0 16px;white-space:nowrap}
+label:focus-within{outline:3px solid #3585c0}
+input{min-width:0;flex:1;background:none;border:0;border-left:1px solid #a5adb1;padding-left:14px;margin-left:12px;outline:none;color:inherit;font:16px system-ui}
+button{cursor:pointer;box-shadow:0 4px var(--ink);transition:transform .15s,box-shadow .15s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(3px);box-shadow:none}
+button[hidden]{display:none}
+#next{background:var(--orange);color:#142f42}
+article{width:min(420px,47%);filter:drop-shadow(3px 15px 10px #17324c33)}
+nav{height:108px;padding:21px 7% 0;background:linear-gradient(#fffced,#eee5cc 80%,#c1b99f);border:3px solid;border-radius:26px 26px 13px 13px;box-shadow:inset 0 6px #fffdf4,0 7px #a29d8a,0 10px var(--ink);font:bold 16px monospace;letter-spacing:2px}
+nav:before{content:"";display:inline-block;width:19%;height:15px;background:repeating-linear-gradient(90deg,var(--ink) 0 3px,transparent 3px 7px);vertical-align:middle;margin-right:14px}
+i{float:right;background:#54d6a7;width:27px;height:14px;border:2px solid;border-radius:8px;box-shadow:-34px 0 0 -2px var(--orange),-34px 0 var(--ink);margin-top:3px}
+nav:after{content:"";display:block;height:18px;background:#0f2638;border-radius:10px;margin:18px -3% 0;box-shadow:0 -3px #98927f,0 3px white}
+figure{width:81%;position:relative;overflow:hidden;margin:-40px auto 0}
+#ticket{display:block;width:100%}
+#reveal{position:absolute;top:44%;left:6%;width:88%;height:13%;border:1px dashed #256395;border-radius:5px;background:repeating-linear-gradient(125deg,#d6e8f5 0 5px,#e8f4fd 5px 10px);letter-spacing:2px;font-size:14px;box-shadow:0 2px #94b3ca}
+footer{text-align:center;color:#fff9e7;font-size:12px;letter-spacing:1px;height:44px}
+@media(max-width:850px){
+header{height:58px;font-size:16px}
+main{flex-direction:column;gap:20px;padding:18px 0 44px}
+section{display:contents}
+br,p{display:none}
+h1{font-size:min(10.4vw,56px);margin:0 0 4px;transform:rotate(-3deg);letter-spacing:0}
+article{order:1;width:min(94%,350px)}
+section>div{order:2;width:min(100%,380px)}
+label,button{height:48px;font-size:14px}
+nav{height:90px;padding-top:14px}
+figure{margin-top:-30px}
+footer{height:32px;font-size:11px}
+}
+
+#sound{font-size:13px;height:34px;padding:0 12px;box-shadow:0 2px var(--ink)}
+small{margin-left:auto;margin-right:18px}
+#weather{position:fixed;inset:0;pointer-events:none;z-index:-1}
+#land{transition:filter .65s}
+body[data-cold="0"] #land{filter:saturate(1.5)}
+body[data-cold="2"]{background:#afd1e4}
+body[data-cold="3"]{background:#85b1ce}
+body[data-cold="4"]{background:#789cb7;box-shadow:inset 0 0 90px 20px #f2ffff}
+body[data-cold="5"]{background:radial-gradient(ellipse at 68% 8%,#2f9b97,transparent 44%),linear-gradient(145deg,#0e193e,#382961 62%,#68b2ae);box-shadow:inset 0 0 40px #a6fbff}
+body[data-cold="5"] #land{filter:brightness(.48) hue-rotate(20deg)}
+body[data-cold="5"] :is(header,h1,em,p){color:#fff9e7;text-shadow:1px 2px #163852}
+body[data-cold="5"] #sound{color:var(--ink)}
+body[data-cold="5"] #weather{background:linear-gradient(163deg,transparent 13%,#58ffbd77 22%,#79ffdf22 26%,transparent 33%,#c995ff66 41%,transparent 49%);animation:lights 6s ease-in-out alternate infinite}
+@keyframes lights{to{transform:scale(1.25) skewY(-7deg)}}
+#reveal{touch-action:none;user-select:none;padding:0;overflow:hidden;background:transparent;box-shadow:none;cursor:crosshair}
+#reveal:hover,#reveal:active{transform:none}
+#foil{width:100%;height:100%;pointer-events:none}
+@media(max-width:480px){small{font-size:11px;margin-right:7px}header{font-size:14px}#sound{font-size:11px;padding:0 6px}svg{margin-right:4px;width:26px}}
+@media(prefers-reduced-motion:reduce){body[data-cold="5"] #weather{animation:none}}
+
+#language{font:700 14px system-ui;height:34px;min-width:46px;margin-left:9px;box-shadow:0 2px var(--ink);color:var(--ink)}
+:lang(en) h1{font:700 clamp(75px,7.9vw,100px)/.92 Caveat,cursive;letter-spacing:-.025em}
+html[lang=en] h1 em{white-space:nowrap}
+html[lang=en] header{letter-spacing:0}
+html[lang=en] footer{letter-spacing:0}
+@media(max-width:850px){html[lang=en] h1{font-size:min(12vw,62px)}}
+@media(max-width:540px){
+  header small{display:none}
+  #sound{margin-left:auto}
+  #language{margin-left:6px;font-size:12px;min-width:38px}
+  header{font-size:14px}
+  html[lang=en] footer{font-size:10px}
+}
+
+header span,p{font-family:Happy,system-ui;font-weight:700}
+html[lang=en] header span,html[lang=en] p{font:400 23px Patrick,sans-serif;letter-spacing:.2px}
+html[lang=en] p{font-size:22px}
+html[lang=en] h1 em{font-style:normal}
+html[lang=zh-CN] p{font-size:18px}
+@media(max-width:540px){html[lang=en] header span{font-size:18px}}
+
+#chilly{display:block;width:100%;height:auto;cursor:pointer;touch-action:manipulation;margin-bottom:-2px}
+main{padding:8px 0 34px}
+html[lang=zh-CN] h1{letter-spacing:0;line-height:1.12}
+html[lang=zh-CN] header span{font-size:23px}
+html[lang=zh-CN] button,html[lang=zh-CN] label{font-family:Happy,system-ui}
+@media(max-width:850px){
+  main{padding:14px 0 26px;gap:14px}
+  #chilly{width:80%;margin:-10px auto -2px}
+  html[lang=zh-CN] header span{font-size:18px}
+}
+#sendGift{grid-column:1/-1;background:#154d76;color:white;border-color:var(--ink);height:48px}
+footer{height:auto;padding:8px 0 12px}
+#stats{display:inline-block;font:inherit;background:transparent;color:inherit;border:none;text-decoration:underline;box-shadow:none;height:30px}
+dialog{width:min(370px,92vw);color:var(--ink);background:var(--paper);border:3px solid;border-radius:22px;box-shadow:0 7px var(--ink);padding:26px 22px;text-align:center}
+dialog::backdrop{background:#08283f85;backdrop-filter:blur(5px)}
+dialog .close{position:absolute;top:8px;right:10px;font:26px system-ui;width:38px;height:38px;border:0;box-shadow:none}
+dialog h2{font:700 26px Happy,system-ui;margin:14px 0}
+dialog label{height:46px;margin-top:10px;background:white}
+dialog small{display:block;margin:15px 0 0;font:13px/1.5 system-ui}
+dialog small:before{display:none}
+.primary{background:var(--orange);width:100%;height:48px;margin:16px 0 6px}
+#manual{width:100%;margin:10px 0 0;padding:8px;border:1px solid;border-radius:6px}
+#feedback{font:14px system-ui}
+#preview{padding:12px 4px;white-space:pre-line;border-block:1px dashed #7192a2;overflow-wrap:anywhere;font:600 17px/1.6 system-ui}
+.parcel{position:relative;width:88px;height:65px;background:linear-gradient(90deg,#ffc064 40%,#ff663a 40% 60%,#ffc064 60%);border:3px solid;border-radius:5px;line-height:64px;margin:12px auto 18px;font-size:28px;transform:rotate(-8deg)}
+.parcel:before{content:'';position:absolute;left:-8px;right:-8px;top:-10px;height:16px;background:inherit;border:3px solid;border-radius:5px}
+.opening .parcel:before{transform:translate(-16px,-30px) rotate(-26deg);transition:transform .3s}
+#numbers div{display:flex;justify-content:space-between;padding:8px;border-bottom:1px dashed #acc}
+@media(max-width:850px){main{gap:11px;padding:10px 0 17px}section>div{gap:9px}#sendGift{height:43px}footer span{display:block}article{width:min(93%,320px)}}
+#club,#daily{height:38px;font-size:14px;border-radius:22px;box-shadow:0 2px var(--ink)}
+#club{background:#daf4ef}
+#badges div{padding:10px 0;border-bottom:1px dashed #92acb9;font:600 15px system-ui}
+#badges small{margin:3px 0;color:#42617b}
+#notice{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#133851;color:white;padding:10px 17px;border-radius:24px;z-index:9;white-space:nowrap;pointer-events:none;font:600 14px system-ui}
+#post .parcel{display:none}
+#stamp{display:block;margin:0 auto;max-width:100%;height:auto}
+</style><link rel="stylesheet" href="resort.css"><div id="vista"></div>
+<header><span role="button" tabindex="0"><svg width="35" height="35" viewBox="0 0 36 36"><circle cx="18" cy="18" r="18" fill="#165de1"/><path d="M18 5v26M7 12l22 12M7 24l22-12M14 8l4 4 4-4M14 28l4-4 4 4" fill="none" stroke="white" stroke-width="2.6"/></svg>小冻营业中</span><small>小冻值班中</small><button id="daily"></button><button id="club"></button><button id="sound" aria-pressed="false">音效 · 关</button><button id="language">EN</button></header>
+<main><section><h1>今天<em>冻</em>几度？</h1><p>刮开缆车票，看看这趟有多冷。</p>
+<canvas id="chilly" width="1680" height="624" role="button" tabindex="0"></canvas></section>
+<div id="meter"><span id="mercury"></span><strong id="degrees"></strong></div>
+<article><figure><div id="paper" style="position:relative"><canvas width="1080" height="1410" id="ticket" role="img" aria-live="polite"></canvas><button id="reveal" aria-label="刮开或点击揭晓答案"><canvas id="foil" width="600" height="100"></canvas></button></div></figure><div id="actions"><button id="next"></button><button id="save"></button><button id="sendGift"></button></div></article></main>
+
+<input hidden id="who" maxlength="12">
+<footer><span>小冻营业中　·　仅供娱乐，请勿据此增减衣物</span><button id="stats"></button></footer><output id="notice" hidden></output><dialog id="book"><button class="close">×</button><h2 id="bookTitle"></h2><select id="band" style="width:100%;padding:9px;border:2px solid;border-radius:10px;background:white;color:#15374d;font:inherit"></select><div id="badges"></div><button id="deadpan" class="primary"></button></dialog><dialog id="post" aria-labelledby="postTitle">
+<button class="close" type="button" aria-label="Close">×</button>
+<div class="parcel" aria-hidden="true">❄</div>
+<canvas id="stamp" width="584" height="210" style="width:292px"></canvas><h2 id="postTitle"></h2>
+<div id="preview"></div>
+<form id="compose">
+<label><span id="fromText"></span><input id="sender" maxlength="12" required></label>
+<label><span id="toText"></span><input id="recipient" maxlength="12" required></label>
+<small id="privacy"></small>
+<button type="button" class="primary" id="photo"></button><button class="primary" id="copyGift"></button>
+<input id="manual" readonly hidden aria-label="URL">
+<div id="feedback" role="status"></div>
+</form>
+<button id="accept" class="primary"></button>
+</dialog>
+<dialog id="report" aria-labelledby="reportTitle">
+<button class="close" aria-label="Close">×</button>
+<h2 id="reportTitle"></h2>
+<div id="numbers"></div>
+<small id="scope"></small>
+</dialog>
+
+<canvas id="weather" aria-hidden="true"></canvas><script>
+const englishJokes = [
+  ["My fridge and I are in therapy.", "I keep bringing up old leftovers."],
+  ["I asked a tree how old it was.", "It said, \"Put the saw down.\""],
+  ["My snowman got a summer job.", "He's a puddle now."],
+  ["Why did the iceberg get promoted?", "Nobody knew how much it did below the surface."],
+  ["My freezer has trust issues.", "I keep saying, \"Just one more scoop.\""],
+  ["I taught a snowflake to sit.", "Now it won't get off my windshield."],
+  ["What did the glacier say on a first date?", "I like to take things slowly."],
+  ["My weather app says it feels like 4°.", "I asked what it actually is. It needs space."],
+  ["What do clouds wear under their shorts?", "Thunderwear."],
+  ["I tried to catch some fog.", "Mist."],
+  ["My umbrella quit today.", "It was tired of being held up in the rain."],
+  ["How do you weigh a rainbow?", "It's pretty light."],
+  ["What did one snowman say to the other?", "Do you smell carrots?"],
+  ["I bought a secondhand boomerang.", "The previous owner is getting worried."],
+  ["I ordered a chicken and an egg online.", "I'll keep you posted."],
+  ["My vacuum cleaner broke.", "Now it's just gathering dust."],
+  ["I named my dog Five Miles.", "I walk Five Miles before breakfast."],
+  ["I asked the librarian for a mystery.", "She said, \"It was right here a second ago.\""],
+  ["My elevator started a podcast.", "It's mostly small talk between floors."],
+  ["Why did the mirror get fired?", "It couldn't see itself working there."],
+  ["I gave my chair the day off.", "It spent the whole day standing."],
+  ["My doorbell has one joke.", "It really knows how to push my buttons."],
+  ["I left my phone on airplane mode.", "It still charged me for the extra bag."],
+  ["My calendar is terrified.", "Its days are numbered."],
+  ["I put my watch in the freezer.", "I wanted a little extra time to chill."],
+  ["My printer started a band.", "It's mostly paper jams."],
+  ["My computer asked me to prove I'm human.", "I clicked the wrong bus and started crying."],
+  ["I told my laptop I needed a break.", "Now it keeps showing me beach ads."],
+  ["I opened a bakery in my browser.", "I had to accept all the cookies."],
+  ["My password is incredibly secure.", "Even I can't get in."],
+  ["My keyboard needs a holiday.", "It keeps asking for space."],
+  ["Why did the USB stick miss its flight?", "It went to the wrong port."],
+  ["I downloaded a map of the ocean.", "It was a huge wave file."],
+  ["My headphones are noise-canceling.", "At least I think that's what the clerk said."],
+  ["I bought a smart toaster.", "It knows I'm going to burn it anyway."],
+  ["I asked my GPS for a little direction.", "It said, \"Get your life together.\""],
+  ["My robot vacuum robbed a bank.", "It made a clean getaway."],
+  ["I put all my photos in the cloud.", "It rained. I went outside with a bucket."],
+  ["I tried to write a joke about UDP.", "I'm not sure you'd get it."],
+  ["What do you call a cow with no legs?", "Ground beef."],
+  ["What's a fish with no eyes?", "Fsh."],
+  ["How do you make an octopus laugh?", "Ten tickles. Two are just in case."],
+  ["Why do ducks have feathers?", "To cover their butt quacks."],
+  ["What do you call a bear with no teeth?", "A gummy bear."],
+  ["A horse walks into a café.", "The barista says, \"Hey!\" The horse says, \"Please.\""],
+  ["What do you call a lazy kangaroo?", "A pouch potato."],
+  ["I bought a dog from a blacksmith.", "As soon as I got home, it made a bolt for the door."],
+  ["My cat stepped on the piano.", "The neighbors said I'd improved."],
+  ["What did the buffalo say at school drop-off?", "Bison."],
+  ["Where do sheep go on vacation?", "The Baa-hamas."],
+  ["Two fish are in a tank. One asks…", "Do you know how to drive this thing?"],
+  ["What do you call a pig that knows karate?", "A pork chop."],
+  ["I asked a snail if it was moving house.", "It said, \"Technically, yes.\""],
+  ["My pet rock ran away.", "The police suspect it was a rolling stone."],
+  ["I hired a spider to fix my website.", "Now every page has bugs."],
+  ["My goldfish is a terrible roommate.", "Everything I say goes in one gill and out the other."],
+  ["What's a pirate's favorite letter?", "You'd think R, but his first love is the C."],
+  ["I used to be a baker.", "I couldn't make enough dough."],
+  ["I told a joke about pizza.", "It was all in the delivery."],
+  ["Why was the mushroom invited?", "He was a fungi."],
+  ["I tried to make a belt out of watches.", "It was a waist of time."],
+  ["What kind of cheese isn't yours?", "Nacho cheese."],
+  ["I gave my sandwich a pep talk.", "It still fell apart under pressure."],
+  ["Why did the banana go to the doctor?", "It wasn't peeling well."],
+  ["I asked my coffee how it was feeling.", "It said, \"A little depresso.\""],
+  ["I ordered a small soda and two straws.", "The camel at the next table looked nervous."],
+  ["My eggs have a great sense of humor.", "They crack each other up."],
+  ["I asked the baker for something sweet.", "He said, \"You have lovely eyes.\""],
+  ["What do you call a fake noodle?", "An impasta."],
+  ["Why did the cookie visit the nurse?", "It felt crummy."],
+  ["What do you call a sad strawberry?", "A blueberry."],
+  ["I asked the waiter if the soup was hot.", "He said, \"It gets a lot of compliments.\""],
+  ["What do you call a factory that makes okay stuff?", "A satisfactory."],
+  ["Why did the bicycle fall over?", "It was two-tired."],
+  ["I got a job at a calendar factory.", "They fired me for taking a day off."],
+  ["I quit my job at the shoe factory.", "It was sole-destroying."],
+  ["I applied to be a safety inspector.", "I tripped on the way in. First finding."],
+  ["My boss said to dress for the job I want.", "Now I'm in a meeting dressed as a lighthouse."],
+  ["My personal trainer quit.", "He handed in his two weaks’ notice."],
+  ["I did thirty push-ups today.", "My trainer said, \"Great. Now try the up part.\""],
+  ["I joined a gym six months ago.", "Still no progress. I might go in tomorrow."],
+  ["I ran a marathon in three hours.", "Then I woke up absolutely exhausted."],
+  ["Why did the golfer pack extra socks?", "In case he got a hole in one."],
+  ["Why was the basketball court wet?", "The players kept dribbling."],
+  ["I asked my treadmill if we were going places.", "It said, \"Let's not get ahead of ourselves.\""],
+  ["My coach told me to work on my core.", "So I ate an apple very carefully."],
+  ["I asked my data if we had a connection.", "It said, \"Nothing significant.\""],
+  ["My study was double-blind.", "Neither my supervisor nor I could see the point."],
+  ["My thesis finally has a second page.", "I increased the font size."],
+  ["I asked a statistician how his day was.", "He said, \"Average.\" I thought that was mean."],
+  ["What did zero say to eight?", "Nice belt."],
+  ["Why is six afraid of seven?", "Because seven ate nine."],
+  ["My math book needs a hug.", "It's got too many problems."],
+  ["I have a joke about infinity.", "I can't figure out how to end it."],
+  ["Why can't you trust atoms?", "They make up everything."],
+  ["I told a chemistry joke.", "There was no reaction."],
+  ["A photon checks into a hotel. Any luggage?", "No thanks. I'm traveling light."],
+  ["Parallel lines have so much in common.", "It's a shame they'll never meet."],
+  ["I started a book about anti-gravity.", "I can't put it down."],
+  ["What's the best thing about Switzerland?", "I'm not sure, but the flag is a big plus."]
+]
+const chineseJokes=[
+["冰箱里谁最有礼貌？", "剩饭。每次都说我就坐一晚。"],
+["我去银行存了点疑问。", "柜员说，您这个利息会越想越多。"],
+["电梯里有人放了个屁。", "所有人都觉得是上面干的。"],
+["我把闹钟调成了振动。", "第二天床先起了。"],
+["为什么医院不收我的简历？", "他们说我只有一点小毛病。"],
+["我问路灯，你累吗？", "它说还行，白天有个影子替我站。"],
+["我给空气扇了一巴掌。", "过了一会儿，风带着亲戚来了。"],
+["冰块参加同学聚会。", "大家都说它化了妆，认不出来了。"],
+["我去看牙，医生让我张嘴。", "我说多少钱？他说就张这么大。"],
+["鱼缸里的鱼为什么失眠？", "总觉得有人在外面养它。"],
+["我把耳机线理顺了。", "它沉默了一会儿，开始打腹稿。"],
+["我问镜子，谁最帅？", "它说你往旁边让让。"],
+["为什么海里全是水？", "鱼试过放沙发，不好坐。"],
+["我点了一碗牛肉面，没看见牛。", "老板说，牛见了面就走了。"],
+["螃蟹第一次走直线。", "全家人都劝它想开点。"],
+["我把日记锁进冰箱。", "有些事还是冷处理比较好。"],
+["有人敲门说自己是快递。", "我开门一看，是个送快递的骗子。"],
+["我去应聘保安，没通过。", "我问为什么，他们说无可奉告。"],
+["我对着山谷喊，我好孤独！", "山谷说，这边也是一个人，拼桌吗？"],
+["我把枕头翻了个面。", "梦从头开始播了。"],
+["鱼为什么不回微信？", "它刚打出一个泡，就撤回了。"],
+["我跟蚊子说咱俩不合适。", "它说没关系，我只要一口。"],
+["把一只鸡放进冰箱会怎样？", "从此冰箱里有了关鸡键。"],
+["我去买隐形眼镜。", "老板递来空盒子，说您先试戴。"],
+["土豆坐飞机最怕听到什么？", "请各位乘客准备着陆，泥好了。"],
+["我给乌龟寄了封加急信。", "它看完赶紧把头伸了出来。"],
+["我问钱包有没有零钱。", "它说有点空，改天再聊。"],
+["一条蛇买了双新鞋。", "售货员从早上一直笑到打烊。"],
+["我去算命，师傅说我命里缺水。", "我问怎么补？他说先把茶钱结了。"],
+["自动门为什么不谈恋爱？", "有人一靠近，它就左右为难。"],
+["我买了一本反拖延指南。", "先放在购物车里了。"],
+["为什么雪人从不接视频？", "一开美颜就只剩根胡萝卜。"],
+["橘子摔了一跤，谁最着急？", "旁边的橙子，怕被叫去作证。"],
+["我给椅子放了一天假。", "它站了一整天。"],
+["一只羊走进理发店。", "师傅问，还是按上次的毛衣来？"],
+["我问月亮怎么又瘦了。", "它说最近地球老围着太阳转。"],
+["我把手机调成飞行模式。", "扔出去才发现还得买机票。"],
+["一条鱼在水里哭了。", "海平面说，这事别算我头上。"],
+["影子为什么辞职？", "老板一到晚上就让它消失。"],
+["我给自己寄了个空箱子。", "签收时还是忍不住晃了晃。"],
+["我在图书馆问有悬疑小说吗？", "管理员说刚才还在这儿的。"],
+["我去买降噪耳机。", "店员说了半天，我很满意。"],
+["企鹅为什么穿着燕尾服？", "它以为南极有晚宴，等到现在。"],
+["我把一只表埋进土里。", "等它长成钟表树，我就有空了。"],
+["我问老板能不能弹性上班。", "他说可以，把我弹回家了。"],
+["蜗牛搬家要多久？", "转个身，客厅就朝南了。"],
+["我问出租车司机到机场多久。", "他说我干这行已经八年了。"],
+["我买了双会呼吸的鞋。", "半夜听它俩在床底喘，我没敢睡。"],
+["为什么鱼不参加马拉松？", "报名表上要填陆续参赛的人数。"],
+["面包去做心理咨询。", "医生说你别什么都往心里夹。"],
+["我想买个地球仪。", "店员问要本地的还是外地的。"],
+["我问电风扇怎么看这件事。", "它摇了半天头，最后吹了我一脸。"],
+["石头去参加游泳比赛。", "刚下水就打破了池底纪录。"],
+["我在公交车上给书包让座。", "它一路都没说谢谢，挺沉的。"],
+["为什么云总在天上飘？", "地上停车太贵了。"],
+["我问海绵喝饱了没有。", "它说你先别捏我，我重新算一下。"],
+["一只蚂蚁进了健身房。", "教练说先把这粒芝麻放下聊。"],
+["我去买单人床。", "老板说您一个人来就算团购了。"],
+["我和冰箱吵了一架。", "它摔上门，还在里面嗡嗡我。"],
+["我问树，你今年几岁？", "它说你最好别动这个念头。"],
+["鸡蛋在锅里翻了个身。", "它说另一面也想看天花板。"],
+["我把烦恼写在了纸上。", "打印机问，还需要再来一份吗？"],
+["鸭子坐出租车怎么付钱？", "师傅，记我嘴上，回头刷。"],
+["我拿着地图问自己在哪儿。", "地图说，你压着我了。"],
+["为什么袜子总少一只？", "洗衣机规定，旋转木马单人下车。"],
+["我在沙漠里开了家干洗店。", "第一位客人带来一片海。"],
+["我问流星许愿灵不灵。", "它说你快点，我赶着下班。"],
+["一颗葱站在路口等了很久。", "它在等绿灯，结果等来了鸡蛋。"],
+["我请沉默吃饭。", "它没来，倒是尴尬坐满了一桌。"],
+["我问冰棍还有什么遗言。", "它说棍儿给我留个全的。"],
+["我对体重秤说你再想想。", "它灭了。过了一会儿还是那个数。"],
+["一只猫踩到钢琴上。", "楼下说这段比前面练得好。"],
+["我给太阳寄了把伞。", "它回赠了我一块阴凉，限白天用。"],
+["我去照相馆拍证件照。", "摄影师说自然点，我就躺下了。"],
+["我问雨伞你站哪边。", "它说哪边风大我就往另一边倒。"],
+["为什么钟表店没有人加班？", "老板一抬头，到处都是下班时间。"],
+["我预约了明天的失眠。", "今晚太激动，提前到了。"],
+["一个句号掉进水里。", "捞上来一看，泡成了个圈。"],
+["我问火锅有什么人生目标。", "它说想安静地做一盆洗脚水。"],
+["我买了一面全身镜。", "到家发现还得自己提供全身。"],
+["为什么台灯没考上大学？", "它照着答案写，自己一个字没动。"],
+["一粒米掉到地上。", "它妈在锅里急得直冒气。"],
+["我问袜子怎么又破了。", "它说大拇指每天都想看看世界。"],
+["我跟沙发说只坐五分钟。", "它说行，按北京时间还是梦里？"],
+["为什么饺子不肯透露住址？", "怕人顺着馅儿找过来。"],
+["我把早饭拍下来发给朋友。", "他说收到了，叫我再发双筷子。"],
+["我想给云拍张证件照。", "它刚坐好就变成了另一位。"],
+["我问被子有没有梦想。", "它说有，每天早上都被你掀翻。"],
+["一只虾去体检。", "医生说你挺直了，我量量身高。"],
+["我去买静音键盘。", "店员说您小声点，它睡了。"],
+["我问地铁怎么天天钻地下。", "它说在上面跑容易被叫成公交。"],
+["一只梨去医院挂什么科？", "它挂在树上，没抢到号。"],
+["我在海边捡到一只耳机。", "戴上以后，海还是从另一边响。"],
+["我问橡皮擦最怕什么。", "它说有人拿铅笔给我画像。"],
+["我和门把手握了个手。", "它顺势把我带进了屋。"],
+["雪花为什么没来上班？", "路上遇到一个热心人。"],
+["我问充电宝怎么还单身。", "它说接触过几个，都只想用我的电。"],
+["我去买防水手表。", "老板说下雨的时候它会自己躲起来。"],
+["我问冰箱灯怎么知道我来了。", "它说门告诉我的，你别跟门说。"],
+["为什么面条不爱听故事？", "一听到后来，就坨了。"],
+["什么动物最容易被贴在墙上？", "海豹，尤其是演唱会海豹。"],
+["哪种水果最有礼貌？", "生梨，见面还会问你熟不熟。"],
+["什么鱼最会道歉？", "对不起，我是条多余的鱼。"],
+["小明为什么把作业放烤箱？", "老师说要趁热复习。"],
+["谁家的门永远关不上？", "球门，守门员只好一直站着。"],
+["什么球越拍越小？", "远处的球，摄影师一直在后退。"],
+["狼来了，猜一种水果。", "杨桃。羊逃了。"],
+["羊又回来了，猜一种水果。", "草莓。草没了，回来投诉。"],
+["一只鹿跑得太快会怎样？", "高速公鹿。"],
+["鹿跑到尽头呢？", "此鹿不通。"],
+["小明掉进河里，先湿的是哪儿？", "河。它提前湿了好多年。"],
+["一加一什么时候等于三？", "算错的时候。"],
+["什么东西有头有尾却没身子？", "我写的论文。中间还没写。"],
+["小王剪完头变成了什么？", "小王。他剪的是头发。"],
+["谁能一口气喝完一片海？", "地图上的吸水纸。"],
+["把大象塞进冰箱要几步？", "先量门。上次那个人把手柄掰了。"],
+["长颈鹿最怕听到哪句话？", "围巾按米收费。"],
+["哪种动物最会拉长音？", "长颈鹿打嗝，还在路上。"],
+["两只鸽子约好见面，谁先到？", "广场上的大爷。"],
+["什么马从来不跑步？", "二维码。得你扫它。"],
+["什么蛋最有钱？", "荷包蛋。开局就有荷包。"],
+["什么杯不能喝水？", "奖杯。教练不让。"],
+["哪种茶喝了最清醒？", "警察喊你停车检查。"],
+["什么布最怕下雨？", "刚晒出去的那块。"],
+["什么东西越生气越大？", "河豚。还有我爸打字的字号。"],
+["什么东西越冷越爱出汗？", "刚从冰箱出来的可乐。"],
+["什么书越看越困？", "我打开的那本。"],
+["谁天天在你背后说话？", "上一排没坐满时的下一排。"],
+["什么水最贵？", "论文里被导师删掉的水，写了半年。"],
+["什么动物跑得比地铁快？", "看见地铁门快关上的我。"],
+["我一口气做了三十个俯卧撑。", "教练说很好，现在开始往上撑。"],
+["我今天跑了五公里。", "外卖员追上来说你倒是接电话啊。"],
+["我报了个马拉松。", "马说它没参加，让我撤回举报。"],
+["我投了个三不沾。", "教练说好球，完美避开所有障碍。"],
+["我练了一周核心。", "现在一打开论文就想收腹。"],
+["我问教练怎么练背。", "他递给我一本英语词典。"],
+["为什么篮球没去上学？", "它已经被保送进框了。"],
+["乒乓球最怕谁告白？", "羽毛球。它说我对你有羽感。"],
+["我去健身房练腿。", "回家电梯坏了，腿当场退课。"],
+["杠铃为什么从不吹牛？", "两边都有人给它加码。"],
+["我练出了八块腹肌。", "拼图还剩七块没找到。"],
+["我在球场上负责组织。", "组织大家明天再来。"],
+["为什么裁判带两只表？", "一只看时间，一只看上去很专业。"],
+["我跟跑步机说我要去远方。", "它说行，你先原地出发。"],
+["我去泳池学换气。", "工作人员让我去隔壁加油站。"],
+["接力赛上我接过了棒。", "顺手回了一句，谢谢，不用送了。"],
+["我问老师论文能不能口头交。", "老师说行，你先把目录背一下。"],
+["我的论文终于有了重大突破。", "从一页空白变成了两页。"],
+["我和数据对视了一晚上。", "它终于承认我们没有显著关系。"],
+["为什么样本不愿意进实验室？", "听说进来就要被分组讨论。"],
+["导师说我文章很有空间。", "尤其是第二页到第八页。"],
+["我的研究成功实现了双盲。", "我和导师都看不懂结果。"],
+["为什么统计课没人敢迟到？", "老师会把你当异常值单独讲。"],
+["我给论文做了降重。", "从双面打印改成了缩印。"],
+["我问室友英语怎么快速提分。", "他把成绩单往上挪了一点。"],
+["我昨天背完了一整本单词书。", "书包带子今天还勒得疼。"],
+["听力考试我听懂了最后一句。", "现在请摘下耳机。"],
+["我的英语口语有多流利？", "说完 Sorry，对方立刻转中文。"],
+["我把单词抄在了手心。", "知识从没离我这么近，又洗得这么干净。"],
+["考试时我和答案擦肩而过。", "我特意把它改掉了。"],
+["我问教授什么叫随机。", "他说你出去一下，刚好抽到你了。"],
+["我给电脑讲了个笑话。", "它说哈哈，已停止响应。"],
+["我的鼠标离家出走了。", "桌面上只剩一支指向门口的箭头。"],
+["为什么键盘讨厌周末？", "一到周末，空格也要上班。"],
+["我问删除键还记得我吗？", "它说你刚才说什么来着？"],
+["回车键为什么没有驾照？", "它只会另起一行。"],
+["我对着屏幕哈了口气。", "电脑说检测到新的云服务。"],
+["我给手机贴了防窥膜。", "现在它有事也瞒着我。"],
+["我的密码安全得很。", "连本人都已排除在外。"],
+["为什么打印机不吃早餐？", "它刚卡了两张饼。"],
+["手机说存储空间不足。", "我把它搬到了客厅。"],
+["我对着导航说随便走走。", "它把我送到了随便路口。"],
+["我把电脑桌面清空了。", "咖啡洒了一地。"],
+["我问 WiFi 你爱我吗？", "它说你先靠近一点，隔堵墙不好说。"],
+["我把照片存进云端。", "下雨那天我在楼下接了半小时。"],
+["我点开了无痕浏览。", "键盘上还是留下了火锅油。"],
+["我问客服能不能人工。", "他说能，您先证明自己是人。"],
+["我问外卖还有多远。", "骑手说你往窗外看，我迷路给你看。"],
+["我买了个二手闹钟。", "它每天六点叫上一个人的名字。"],
+["我点了一份微辣。", "老板理解成了让我微微活着。"],
+["我让老板面里多放点爱。", "结账时多了两块服务费。"],
+["我去买一斤孤独。", "老板说第二份半价，我突然很难过。"],
+["我在自助餐厅吃回了本。", "是隔壁桌丢的笔记本。"],
+["为什么包子坐在楼梯口？", "它想静一静，里面太闷了。"],
+["两串烤肉相亲，第一句说什么？", "你是哪里人？我看你挺面熟的。"],
+["我请番茄吃火锅。", "它刚坐下就被叫去做锅底。"],
+["馒头见到花卷说了什么？", "你起这么早就做头发了？"],
+["我买了袋空气。", "商家还挺客气，送了几片薯片。"],
+["一碗粥掉进海里。", "海鲜粥表示这锅有点大。"],
+["我把饼干掰成了两半。", "包装上说每次吃两片。"],
+["我问西瓜甜不甜。", "它说你敲那么久，倒是进来啊。"],
+["煎饼为什么不敢说心里话？", "摊主还在旁边拿铲子等着翻面。"],
+["我问咖啡能不能让我睡一觉。", "它说可以，我替你睁着眼。"],
+["我把冰美式放进了微波炉。", "美国那边暂时还没回应。"],
+["我吃了一颗定心丸。", "现在心不动了，腿还在抖。"],
+["我问饺子想去哪儿旅行。", "它说随便，别再下锅就行。"],
+["两颗葡萄在路上走，突然少了一颗。", "另一颗说别找了，从头数，我是第一颗。"],
+["我去买了个折叠凳。", "回家才发现得自己坐，它只负责折叠。"],
+["我向一棵树借了十块钱。", "它说等秋天，手头的叶子就松了。"],
+["我在凌晨三点问夜宵睡了吗？", "它说还没，正在你楼下按门铃。"],
+
+['为什么冰箱从来不说话？','因为它一开口就冒冷气。'],
+['什么动物最容易摔倒？','狐狸。因为它很狡猾（脚滑）。'],
+['鱼为什么不喜欢打篮球？','因为它怕被扣在篮网里。'],
+['什么布剪不断？','瀑布。'],
+['云朵上班最怕什么？','被领导点名，散会。'],
+['为什么电梯很有礼貌？','它总是先让你下，再让你上。'],
+['北极熊拔掉一根毛说了什么？','好冷啊。'],
+['为什么海鸥飞到欧洲就不叫了？','因为那里是欧盟（鸥懵）。'],
+['什么东西越洗越脏？','水。'],
+['为什么日历不敢辞职？','因为它的日子已经不多了。'],
+['面包走到街上突然饿了。','于是它把自己夹在了中间。'],
+['为什么雪人不爱聊天？','它怕气氛一热，自己就没了。'],
+['哪一种球最累？','篮球，因为总有人拍它。'],
+['为什么电脑很怕海？','因为海里有太多浪（LAN）。'],
+['哪种水果最忙？','芒果，忙得连名字都没空改。'],
+['为什么数学书闷闷不乐？','因为它有太多问题了。']
+];
+chineseJokes.push(
+['我给影子请了半天假。','中午它就走了。'],['我去看海，海没来。','它说今天退潮。'],['冰箱里有个空盘子。','在冷藏我的计划。'],['我把闹钟调成了静音。','现在它负责起床，我负责睡。'],['我问雪人有没有遗言。','它说，拿个盆。'],['电梯说它想静一静。','我帮它按了所有楼层。'],
+['我梦见自己在排队。','醒了又赶紧睡，快到我了。'],['一只虾去做了正骨。','出来变成了一。'],['我给空气拍了张照。','它说背景太抢戏了。'],['一把伞离家出走了。','家里没人撑它。'],['冰块去相亲。','对方说，咱们慢慢来。'],['我把沉默寄给了朋友。','他原封不动地回了。'])
+englishJokes.push(
+["My shadow took a half day.","It clocked out at noon."],["I booked a table for one.","The chair felt left out."],["My fridge has an empty shelf.","That's where I keep my cool."],["I put my alarm on silent.","Now only the clock gets up."],["The snowman's last words?","Get a bucket."],["My elevator needed space.","I gave it sixteen floors."],
+["I dreamed I was in line.","I went back to sleep. I was next."],["My socks are on a break.","One moved to the dryer."],["I took a portrait of the air.","It hated the background."],["My umbrella quit.","Too much overhead."],["Two ice cubes on a date.","Let's take it slow, said one."],["I mailed my friend some silence.","He sent it right back."])
+
+chineseJokes.push(...[["我去应聘保安，迟到了两小时。", "门口那位太敬业了。"], ["我把全家福发给了我妈。", "她回了个圈，圈住我旁边的插座。没关。"], ["外卖备注写了不要葱。", "骑手打电话说，葱一直跟着他。"], ["小偷来我家偷东西，我没敢动。", "他也没动。扫地机器人正在给我俩建图。"], ["我在沙滩上喊救命。", "救生员游过来说，陆地上归保安管。"], ["凌晨三点，床底下有人喊我。", "我说干吗。他说你那边靠墙，关下灯。"], ["今天第一次去健身房，练了背。", "背的是储物柜密码，没背住。"], ["我跟理发师说，剪完能显高点吗？", "他把我旁边那位按低了。"], ["我问老板这鱼新鲜吗？", "鱼说你先买，出去我跟你细讲。"], ["我去鬼屋，走到一半鞋带开了。", "身后六个人同时停下来等我。"], ["我跟回声吵了一架。", "山那边有人劝：你俩说的不都一样吗？"], ["梦里有人敲门，我没开。", "醒来枕头底下塞了张燃气安检单。"], ["我给猫买了个自动喂食器。", "现在它咬我，是单纯看我不顺眼。"], ["教练说我投完篮要跟着球走。", "我现在在去保定的高铁上。"], ["我问洗衣机，另一只袜子呢？", "它把剩下那只拧得更紧了。"], ["我蹲下来跟蚂蚁说了句加油。", "它放下米粒，给我腾了个位置。"], ["我买了六把隐形椅子，商家只发了五把。", "别问我怎么知道的。扶我一下。"], ["我做胃镜时跟医生说有点紧张。", "他说看出来了，里面有人在踱步。"], ["我在群里问，有人能看见我说话吗？", "三个人正在输入。然后群名改了。"], ["老板说公司就是我的家。", "我把门反锁了。他在外面敲了半小时。"], ["我给雪人装了个人脸识别。", "开春以后，门被一场雨刷开了。"], ["我点的鸳鸯锅一直没上。", "服务员说有一边还没同意。"], ["我坐在公园长椅上假装看书。", "一只鸽子过来，帮我翻了一页。"], ["我在电梯里打了个喷嚏。", "楼层从七跳到八，又缩回了七。"], ["我去医院挂号，医生问哪儿不舒服。", "我说候诊室左边第三把椅子。"], ["导师让我把论文里没依据的都删了。", "现在只剩页码，第三页还在争议中。"], ["我问蜗牛为什么在我门口。", "它说前年你不是喊我上来坐坐吗？"], ["我对着流星许愿，希望时间能倒流。", "它倒着飞回来了。我赶紧收回双手。"], ["我买了个二手梦，卖家说九成新。", "刚睡着，就有人问我上个月的房租呢。"], ["殡仪馆的电梯里写着限乘十三人。", "进来六个人，电梯说：分两趟吧。"]])
+englishJokes.push(...[["I got a job testing revolving doors.", "So far I've been in and out of work."], ["My dog learned to fetch my slippers.", "We're up to nine. None of them are mine."], ["I asked the waiter if the fish was local.", "It leaned over and said my street name."], ["I left a tip for the tooth fairy.", "She put it under a much smaller pillow."], ["I yelled for help on the beach.", "The lifeguard swam over. “Sand is security.”"], ["Something under my bed whispered my name.", "“You're closer to the light switch.”"], ["My gym has a free trial.", "The jury says I have to go back."], ["I asked for a little off the top.", "The barber lowered my chair."], ["I bought a rug that really ties the room together.", "We can't get the door open."], ["I stopped to tie my shoe in a haunted house.", "Six chainsaws idled politely."], ["I had an argument with my echo.", "A hiker yelled, “You're both saying the same thing!”"], ["I dreamed I missed a dentist appointment.", "They billed me in my next dream."], ["I got my cat an automatic feeder.", "So the biting is personal."], ["My coach told me to follow my shot.", "I'm on a bus to Cleveland."], ["I asked the washer where my sock was.", "It started drowning the other one."], ["I told an ant carrying a crumb, “You got this!”", "It put its end down."], ["I ordered a dozen invisible chairs.", "They sent eleven. I know where I fell."], ["My surgeon asked if I wanted to count back from ten.", "I said yes. He said, “Great, I'll hide.”"], ["I joined a silent retreat.", "Someone was asked to leave in italics."], ["My boss said to make myself at home.", "I locked him out."], ["Our snowman set up face ID.", "In April, a puddle unlocked his phone."], ["I ordered a split pea soup.", "The waiter brought two tiny bowls."], ["I pretended to read a book in the park.", "A pigeon turned the page for me."], ["I sneezed in an elevator.", "For a second we were on floor 3½."], ["The doctor asked where it hurt.", "“Third chair on the left in the waiting room.”"], ["My thesis is finally down to one page.", "The page number is under review."], ["A snail rang my bell. “Still up for coffee?”", "I'd asked it in 2019."], ["I wished on a star for a sign.", "A tiny “NO” burned up on reentry."], ["I bought a secondhand dream.", "Everyone in it kept asking about Greg."], ["The cemetery elevator said it held ten.", "I got in alone. “One at a time, please.”"]])
+const freshStart={zh:chineseJokes.length,en:englishJokes.length}
+chineseJokes.push(...[["我去冰场租鞋，老板问多大。", "我说二十三。他说那你自己系。"], ["我买了个会说话的体重秤。", "第一次站上去，它说，前排的先下。"], ["第一次坐缆车，紧张得不敢看下面。", "对面那人说，你看我也行，别叫爸。"], ["我给雪人塞了两颗葡萄当眼睛。", "第二天它眯着眼。葡萄干了。"], ["我在山顶大喊，有人吗？", "山脚回了句，几位？我给您拼个桌。"], ["滑雪教练让我摔倒后原地等他。", "我已经第三次从他身边经过了。"], ["我爸在家庭群发了张空椅子的照片。", "我妈秒回，你这件隐身衣又买大了。"], ["室友说我昨晚又梦游了。", "我说我锁门了啊。他说对，你连门一起扛来了。"], ["去庙里求签，摇了半天没掉。", "师傅接过去，拧开盖子。"], ["我刚把耳朵贴上隔壁的墙。", "那边说，稍等，我们换个屋吵。"], ["电梯门快关了，我喊了声等一下。", "里面的人齐刷刷走出来陪我等。"], ["我点了份微辣，老板让我自己选。", "他把一颗辣椒放桌上，问我俩坐多远。"], ["我给一只流浪猫取名叫老板。", "现在每天早上它都蹲在门口看我迟到。"], ["我去打印店复印一张白纸。", "老板拿起两张看了半天，问我哪张是原件。"], ["我给扫地机器人贴了两只眼睛。", "现在它撞墙前，会先看我一眼。"], ["我在自助餐厅门口贴了张寻人启事。", "照片是刚进去时的我。"], ["导师让我把实验再做一遍。", "小白鼠把我按回椅子上，自己跑了一遍。"], ["我问图书管理员有没有关于跟踪的书。", "他说有，你昨天站的地方往左两本。"], ["奶茶店问我要几分糖。", "我说三分。店员退到弧顶，把糖扔了进去。"], ["我去菜市场问这瓜保熟吗？", "老板拍了拍瓜。瓜叫出了我的小名。"], ["我跟理发师说两边推一下。", "他和学徒把我夹在中间推了个来回。"], ["我在公交车上睡着，头靠在陌生人肩上。", "醒来他把肩膀留给我，自己先下了。"], ["我对着生日蜡烛许愿，想重回十八岁。", "服务员拿走了酒，还把高考卷发了下来。"], ["我收到一条来自未来的短信。", "别回。按年收漫游费。"]])
+englishJokes.push(...[["The ski shop asked for my size.", "I said medium. They handed me one ski."], ["I stepped on a talking scale.", "“Could the back row please sit down?”"], ["My date said she loved long walks.", "She dropped me off six miles from home."], ["I gave my snowman two grapes for eyes.", "By Friday he was squinting."], ["I yelled “Hello!” into the canyon.", "A voice said, “We're closed. Try the next canyon.”"], ["My ski instructor said to wait where I fell.", "I've gone past him three times."], ["I put my phone in airplane mode.", "A tiny cart came down the middle of the screen."], ["I asked my roommate if I sleepwalk.", "“You commute.”"], ["I asked the hotel for a wake-up call.", "“You're 34. The band isn't happening.”"], ["I put my ear to the wall.", "“Hang on,” they said. “We'll argue closer.”"], ["I held the elevator for a man running toward me.", "He got in, turned around and kept jogging."], ["I asked for the mildest hot sauce.", "They brought a photo of a pepper."], ["I named a stray cat Rent.", "Now he's at my door on the first of every month."], ["I gave my therapist a blank sheet of paper.", "“How long have you been drawing me?”"], ["I bought a nonstick pan.", "The egg came right off. The price tag is permanent."], ["My dentist asked if I flossed between visits.", "I said, “I thought that's what these visits were.”"], ["The lab rat finished the maze in record time.", "Then it came back for me."], ["I asked the librarian for a book on stalking.", "“Two shelves left of where you stood yesterday.”"], ["I asked the barista for a double shot.", "He missed both. We lost by one."], ["The fortune cookie was empty.", "I heard a tiny shredder in the kitchen."], ["I told my barber I wanted a part in the middle.", "I'm playing a tree in Act Two."], ["I fell asleep on a stranger's shoulder.", "At my stop, he unbuttoned it and let me keep it."], ["I wished I could be eighteen again.", "The waiter took my wine and handed me a math test."], ["I got a text from my future self.", "“Don't reply. Roaming is per year.”"]])
+const c=ticket.getContext('2d'),blue='#195bd0',ink='#212d39';
+c.scale(3,3);
+const cover=document.querySelector('#reveal');let opened=false;let idx=-1,time,level,serial;
+// Draw in receipt coordinates so the downloaded PNG includes the observer.
+function drawObserver(stage, shake, c, t, reaction) {
+  const resting=stage<0 && !reaction && (t>16 || quietHours)
+  const coffee = stage===0 || stage===1 || (stage<0 && !resting && morning && !reaction)
+  const blink=resting||t%3.65>3.49
+  const skiing = stage===2 || stage===3
+  const navy = '#15374d', orange = '#fa6334', cream = '#fff6dc'
+  const ice = '#99e6fa', coat = stage >= 4 ? '#397bbe' : '#258f9d'
+  const frozen = stage === 5
+  const chilly = stage >= 2
+  const hunched = stage >= 3
+  c.save()
+
+  function shade(x,y,r,a,b,d){
+    const g=c.createRadialGradient(x-r*.32,y-r*.4,1,x,y,r)
+    g.addColorStop(0,a);g.addColorStop(.67,b);g.addColorStop(1,d);return g
+  }
+  c.strokeStyle = navy
+  c.lineWidth = 3
+  c.lineCap = c.lineJoin = 'round'
+  function finish(color, outline = true) {
+    if (color) {
+      if(color===orange){
+        const g=c.createLinearGradient(-25,0,26,6)
+        ;['#e04728','#ff9850','#ff6936','#c73423'].forEach((v,i)=>g.addColorStop(i/3,v))
+        color=g
+      }
+      c.fillStyle = color
+      c.fill()
+    }
+    if (outline) c.stroke()
+  }
+  function oval(x,y,rx,ry,color,outline=true) {
+    c.beginPath()
+    c.ellipse(x,y,rx,ry,0,0,2*Math.PI)
+    finish(color,outline)
+  }
+  function box(x,y,w,h,r,color) {
+    c.beginPath()
+    c.roundRect(x,y,w,h,r)
+    finish(color)
+  }
+  function path(points,color=null) {
+    c.beginPath()
+    for(const [x,y] of points) c.lineTo(x,y)
+    if(color) c.closePath()
+    finish(color)
+  }
+  function sleeve(x,y,endX,endY) {
+    c.lineWidth=15
+    path([[x,y],[endX,endY]])
+    c.strokeStyle=coat
+    c.lineWidth=9
+    path([[x,y],[endX,endY]])
+    c.strokeStyle=navy
+    c.lineWidth=3
+    oval(endX,endY,7,7,orange)
+  }
+
+  if(frozen) box(-42,-50,84,103,12,shade(0,0,63,'white',ice,'#439cd8'))
+  for(const side of [-1,1]) {
+    box(side*12-7,30,14,18,5,'#395777')
+    box(side*14-10,40,20,11,4,navy)
+    c.save();c.lineWidth=1.4;c.strokeStyle='#ecb26c'
+    path([[side*14-7,48],[side*14+7,48]])
+    c.strokeStyle='#fff4d9';path([[side*14-4,42],[side*14+4,43]])
+    c.restore()
+  }
+  c.save()
+  c.translate(shake,hunched?4:0)
+  if(stage<0&&!coffee&&!resting) sleeve(15,20,35+7*Math.sin(t*5),-4+4*Math.cos(t*5))
+  if (!chilly && !coffee) sleeve(-16,19,-29,stage===0?12:30)
+  if(!coffee && (stage===1 || stage===0)) sleeve(16,19,26,30)
+  if(stage!==0&&!frozen){
+    c.save()
+    c.rotate((skiing?.22:-.12)+.105*Math.sin(t*5))
+    c.beginPath();c.moveTo(-13,2);c.bezierCurveTo(-31,11,-38,-8,-54,0)
+    c.lineTo(-53,12);c.bezierCurveTo(-40,5,-29,23,-12,12);c.closePath();finish(orange)
+    c.lineWidth=4;c.strokeStyle=cream
+    for(const x of [-44,-34])path([[x,2+(x+44)*.25],[x-2,9+(x+44)*.25]])
+    c.lineWidth=1.7;c.strokeStyle=navy
+    for(let j=2;j<12;j+=3)path([[-54,j],[-58,j+2]])
+    c.restore()
+  }
+  box(-22,1,44,37,12,shade(0,16,26,'#68e4d4',coat,'#135276'))
+  c.save()
+  c.lineWidth=1.3;c.strokeStyle='#10294966'
+  for(const y of [22,30]){c.beginPath();c.moveTo(-20,y);c.quadraticCurveTo(0,y+5,20,y);c.stroke()}
+  c.restore()
+  if(resting)sleeve(16,21,24,29)
+  c.translate(0,1.25*Math.sin(t*2.5))
+  if(resting)c.rotate(.14+.06*Math.sin(t*2))
+  path([[0,10],[0,36]])
+  if(!chilly) box(5,20,11,8,2,cream)
+  c.save();c.lineWidth=1.4
+  for(const i of [-1,1]){
+    oval(i*11,33,2,1.4,cream,false)
+    c.strokeStyle=navy
+  }
+  box(-2,17,4,6,1,'#ffc461');c.restore()
+  oval(0,-10,29,24,navy)
+  oval(0,-8,25,20,stage>=4?'#caedff':shade(0,-9,24,'#fff5d9','#ffdda9','#ef996d'))
+  for(const side of [-1,1]) {
+    const x = side*10
+    oval(side*22,-16,3,7,navy,false)
+    oval(side*16,-18,5,3,navy,false)
+    oval(side*17,-4,5,3,stage>=4?'#7ac2ea':'#ff9672',false)
+    for(let j=0;j<3;j++)oval(side*(15+2*j),-4+j%2,.52,.52,'#b85a45',false)
+    if(frozen) {
+      path([[x-3,-15],[x+3,-9]])
+      path([[x+3,-15],[x-3,-9]])
+    } else if(blink && !hunched){
+      c.beginPath();c.moveTo(x-3,-11);c.quadraticCurveTo(x,-8,x+3,-11);c.stroke()
+    } else if(hunched || stage===0) {
+      path([[x+side*4,-15],[x-side*2,-12],[x+side*4,-10]])
+    } else {oval(x,-11,3,4.5,navy,false);oval(x-1,-13,1.25,1.3,'white',false)}
+  }
+  if(resting) oval(0,-2,2,2.4,navy,false)
+  else if(!chilly) path([[-4,-4],[0,-1],[4,-4]])
+  else if(!hunched) oval(0,-3,2.5,3,navy)
+  if(stage>=1 || stage<0) {
+    box(-26,hunched?-6:3,52,hunched?19:11,6,orange)
+    c.save();c.strokeStyle='#ffcf85';c.lineWidth=3
+    for(const x of [-17,-11,14])path([[x,hunched?-4:5],[x-2,11]])
+    c.restore()
+    if(hunched) path([[-7,1],[-3,4],[0,1],[3,4],[7,1]])
+  }
+  if(chilly && !skiing) {
+    sleeve(-18,22,hunched?8:-6,hunched?14:19)
+    sleeve(18,25,hunched?-6:7,hunched?21:19)
+  }
+  c.save()
+  c.beginPath()
+  c.rect(-32,-52,64,28)
+  c.clip()
+  oval(0,-26,28,22,shade(0,-27,27,'#ffca6b','#ff7538','#cc3723'))
+  c.restore()
+  c.save();c.strokeStyle='#99311d88';c.lineWidth=1.7
+  for(let x=-20;x<=20;x+=5)path([[x*.68,-44+Math.abs(x)*.2],[x,-32]])
+  c.restore()
+  box(-31,-31,62,13,6,orange)
+  c.save();c.lineWidth=1.6
+  for(let x=-26;x<=26;x+=4){c.strokeStyle='#ffca83';path([[x,-28],[x-1,-23]]);c.strokeStyle='#b83424';path([[x-1,-22],[x-1,-21]])}
+  c.restore()
+  box(-8,-30,16,11,3,cream)
+  c.save();c.lineWidth=1.4;path([[-6,-22],[-2,-27],[0,-24],[2,-26],[6,-22]],navy);c.restore()
+  const bob=2*Math.sin(t*4)
+  oval(bob,-49,9,8,shade(0,-49,9,'white',cream,'#dbac72'))
+  for(let j=0;j<10;j++)oval(bob+6.9*Math.cos(.628*j),-49+6*Math.sin(.628*j),2.2,2.1,j<5?'#f0cc90':cream,false)
+  oval(bob-3,-52,3,2,'white',false)
+  if(stage>=3) {
+    c.beginPath()
+    c.moveTo(-24,-37)
+    c.quadraticCurveTo(-15,-54,7,-48)
+    c.quadraticCurveTo(27,-43,22,-36)
+    c.lineTo(6,-39)
+    c.quadraticCurveTo(-2,-32,-7,-39)
+    c.closePath()
+    finish('#f6fdff')
+  }
+  if(stage===4) {
+    path([[-29,-19],[-25,-6],[-21,-19]],ice)
+    path([[20,-19],[24,-9],[28,-19]],ice)
+  }
+  if(stage===4 || (stage===3 && !skiing)) {
+    for(const side of [-1,1]) path([[side*37,-26],[side*41,-21],[side*37,-17],[side*41,-12]])
+  }
+  if (coffee) {
+    const sip = Math.max(reaction,Math.sin(t*2))
+    c.save()
+    c.translate(-18+17*sip,18-19*sip)
+    c.rotate(-.24*sip)
+    oval(14,7,6,6,cream)
+    box(-13,-3,26,20,6,cream)
+    oval(0,-3,13,3,'#834529')
+    oval(-12,9,6,6,orange)
+    oval(11,10,6,6,orange)
+    c.strokeStyle='#fff'
+    for(let k=0;k<2;k++) {
+      const x=-6+k*10
+      const lift=(t*12+6*k)%12
+      c.globalAlpha=1-lift/14
+      c.beginPath()
+      c.moveTo(x,-9-lift)
+      c.bezierCurveTo(x-8,-16-lift,x+8,-18-lift,x,-26-lift)
+      c.stroke()
+    }
+    c.restore()
+  }
+  if (skiing) {
+    for(const side of [-1,1]){
+      const grip=side*26
+      path([[grip-2,13],[grip-27,47]])
+      path([[grip-28,38],[grip-18,44]])
+      sleeve(side*16,19,grip,16+side*4)
+    }
+    c.save()
+    box(-30,-19,60,17,8,'#183551')
+    for(const x of [-13,13]){
+      const mirror=c.createLinearGradient(0,-18,0,-3)
+      mirror.addColorStop(0,'#124a87');mirror.addColorStop(.58,'#44baea');mirror.addColorStop(1,'#e2ffff')
+      c.lineWidth=1.3;box(x-12,-17,24,13,6,mirror)
+      c.save();c.clip();c.lineWidth=.5;c.strokeStyle='#dffaff'
+      path([[x-12,-6],[x-4,-11],[x,-8],[x+6,-13],[x+13,-7],[x+12,-3],[x-12,-3]],'#eafcff')
+      path([[x-13,-5],[x-4,-9],[x,-6],[x+7,-10],[x+13,-5],[x+13,-3],[x-13,-3]],'#286fa4')
+      c.strokeStyle='#ffffffbc';c.lineWidth=2.2;path([[x-12,-5],[x-3+Math.sin(t*2),-18]])
+      c.restore()
+    }
+    c.restore()
+  }
+  c.restore()
+  if(frozen) {
+    box(-42,-50,84,103,12,'#7cdcff55')
+    c.strokeStyle='#fff'
+    c.lineWidth=5
+    path([[-36,-21],[-15,-43]])
+    path([[12,44],[35,21]])
+    path([[27,43],[35,35]])
+  }
+  c.restore()
+}
+
+function draw(showAnswer=true){
+const [q,a]=jokes[idx],to=who.value.trim()||translate('有缘人','A lucky stranger');
+ticket.setAttribute('aria-label',to+translate('，',', ')+q+(opened?' '+a:''));
+c.clearRect(0,0,360,470);c.fillStyle='#fffdf4';c.beginPath();c.moveTo(0,0);c.lineTo(360,0);for(let x=360;x>0;x-=10){c.lineTo(x,469);c.lineTo(x-5,464)}c.lineTo(0,469);c.fill();
+for(let k=1;k<18000;k++){c.fillStyle='#734a0010';c.fillRect(k*173%359,k*k%461,1,1)}
+c.fillStyle=ink;c.fillRect(0,0,360,86)
+for(let i=0;i<360;i+=24){c.fillStyle=i%48?'#ff592b':'#ffdb98';c.fillRect(i,0,24,7)}
+function line(s,y,n=14,x=180,color=ink,bold=false,align='center',w=315){c.fillStyle=color;c.textAlign=align;c.font=(bold?'bold ':'')+n+'px monospace, sans-serif';c.fillText(s,x,y,w)}
+function rule(y){c.fillStyle=ink;for(let x=21;x<338;x+=8)c.fillRect(x,y,5,1)}
+line(translate('雪 山 缆 车 票','ALPINE LIFT PASS'),46,26,180,'#fff6df',true)
+line('▲   C H I L L Y    /    S K I   ▲',69,11,180,'#ffd79a')
+line(translate('乘客  ','RIDER  ')+to,117,15,22,ink,true,'left',198)
+line('№ '+serial,117,14,337,ink,true,'right')
+line(time,140,12,22,ink,false,'left')
+line(translate('单程  ↑  山顶','ONE WAY  ↑  SUMMIT'),140,12,337,'#ce431a',true,'right');rule(155)
+function printText(text, y, size, bold) {
+  function line(value, baseline, px) {
+    c.textAlign = 'center'
+    c.fillStyle = bold ? '#123e69' : ink
+    c.font = english ? (px+4)+'px Patrick, sans-serif' : '700 '+(px+1)+'px Happy, sans-serif'
+    c.fillText(value,180,baseline,288)
+  }
+  if (english) {
+    if (text.length <= 29) return line(text,y+6,16)
+    const breaks = [...text.matchAll(/ /g)].map(match => match.index)
+    const distance = index => Math.abs(index - text.length/2)
+    const cut = breaks.sort((a,b)=>distance(a)-distance(b))[0]
+    line(text.slice(0,cut),y-4,15)
+    line(text.slice(cut+1),y+14,15)
+    return
+  }
+  const chars=Array.from(text)
+  if(chars.length<=16) return line(text,y+6,size)
+  const split=Math.ceil(chars.length/2)
+  line(chars.slice(0,split).join(''),y-4,16)
+  line(chars.slice(split).join(''),y+15,16)
+}
+printText(q,182,18,false)
+if(showAnswer) printText(a,237,19,true);else line(translate('答案保密  ·  猜猜看？','Take a guess!'),244,16,180,blue);rule(279);
+line(translate('寒气指数','CHILL'),308,14,22,ink,false,'left');line('−'+[3,8,16,24,38,60][level]+'°C',352,44,21,blue,true,'left',157);
+
+c.save();c.translate(265,324);c.rotate(-.14);c.strokeStyle=blue;c.lineWidth=2;c.strokeRect(-63,-26,126,52);c.lineWidth=1;c.strokeRect(-59,-22,118,44);line(english ? ['COOL','CHILLY','FROST','COLD SNAP','DEEP FREEZE','FROZEN'][level] : ['微凉','降温','霜冻','寒潮','极寒','冰封'][level]+'预警',2,english?16:19,0,blue,true,'center',106);line('LEVEL 0'+(level+1),16,10,0,blue);c.restore();rule(370);
+c.fillStyle=ink;for(let x=50;x<308;){let w=1+(x*7+Number(serial[x%6]))%4;c.fillRect(x,388,w,32);x+=w+1+x%3}
+line('CHILLY!   /   MOUNTAIN RESORT    ✦    02',445,12)
+}
+const reduced = matchMedia('(prefers-reduced-motion: reduce)')
+const sound = document.querySelector('#sound')
+let audio
+function printSound(duration = .52) {
+  if (!audio || sound.getAttribute('aria-pressed') !== 'true') return
+  audio.resume().catch(()=>{})
+  const buffer = audio.createBuffer(1, Math.ceil(audio.sampleRate * duration), audio.sampleRate)
+  const samples = buffer.getChannelData(0)
+  for (let i=0; i<samples.length; i++) {
+    const t = i/audio.sampleRate
+    const pulse = Math.exp(-100 * (t % .031))
+    samples[i] = (.14 * (Math.random()-.5) + .045 * Math.sin(2600*t)) * pulse
+  }
+  const motor = audio.createBufferSource()
+  motor.buffer = buffer
+  motor.connect(audio.destination)
+  motor.start()
+}
+sound.onclick = () => {
+  try {
+    audio ??= new (window.AudioContext || window.webkitAudioContext)()
+    const enable = sound.getAttribute('aria-pressed') !== 'true'
+    sound.setAttribute('aria-pressed', String(enable))
+    updateSoundLabel()
+    printSound(.12)
+  } catch { sound.textContent = translate('音效不可用','No audio') }
+}
+const forecasts = ['晴间多云','冷风过境','零星飘雪','持续降雪','暴风雪','极夜极光']
+const skyLayer = document.querySelector('#weather')
+let frame
+const scene = document.querySelector('#chilly')
+const pen = scene.getContext('2d')
+let surprise = ''
+let surpriseStart = 0
+function rollSurprise() {
+  const roll = Math.random()
+  if (roll<.005) return 'quit'
+  if (roll<.015) return 'ufo'
+  if (roll<.045) return 'bear'
+  if (roll<.095) return 'snow'
+  if (level<=1 && roll<.195) return 'hot'
+  if ((level===2||level===3) && roll<.175) return 'fall'
+  return ''
+}
+function paintSurprise(kind, fraction, x, y) {
+  const fixed=reduced.matches
+  const p=fixed ? .45 : fraction
+  const labels = {
+    quit:['辞职三秒','I quit!'],ufo:['救命！','Beam me up!'],bear:['同事来了','Hi, bear!'],
+    snow:['谁扔的？','Who did it?'],hot:['烫烫烫！','Too hot!'],fall:['地好滑！','Oops!']
+  }
+  pen.save()
+  pen.lineWidth=3
+  pen.strokeStyle='#133752'
+  function oval(cx,cy,rx,ry,color){
+    pen.fillStyle=color
+    pen.beginPath()
+    pen.ellipse(cx,cy,rx,ry,0,0,Math.PI*2)
+    pen.fill()
+    pen.stroke()
+  }
+  if(kind==='bear'){
+    const wave=Math.sin(Math.PI*p),step=Math.sin(p*34)
+    const bx=332+140*Math.max(0,1-Math.min(p,1-p)*4)**2
+    pen.save()
+    pen.translate(bx,68+2*Math.abs(step))
+    pen.lineWidth=2.6;pen.lineCap='round'
+    const fur=pen.createRadialGradient(-10,-13,2,0,0,34)
+    fur.addColorStop(0,'#fffef4');fur.addColorStop(.76,'#fff6de');fur.addColorStop(1,'#a9d0dc')
+    function patch(x,y,w,h,r,fill){
+      pen.fillStyle=fill;pen.beginPath();pen.roundRect(x,y,w,h,r);pen.fill();pen.stroke()
+    }
+    pen.fillStyle='#15374d40';pen.beginPath();pen.ellipse(0,53,31,4,0,0,Math.PI*2);pen.fill()
+    for(const side of [-1,1]){
+      pen.save();pen.translate(side*12,40+5*side*step);pen.rotate(-side*.2*step)
+      oval(0,0,10,10,fur);oval(-3,4,12,6,'#dceef2')
+      pen.restore()
+    }
+    oval(0,17,24,25,fur)
+    patch(-24,0,48,34,13,'#387c73')
+    pen.beginPath();pen.moveTo(-17,1);pen.lineTo(16,32);pen.stroke()
+    patch(1,18,23,17,4,'#ec9829');patch(0,17,25,8,3,'#ffc357')
+    oval(12,25,1,1,'#fff9e7')
+    for(const side of [-1,1]){
+      pen.save();pen.translate(side*21,10);pen.rotate(side*(.28+step*.18+(side===1?wave*(1.86+.29*Math.sin(32*p)):0)))
+      oval(0,10,8,14,fur)
+      if(side===1){pen.fillStyle='#c58b74';pen.beginPath();pen.arc(0,15,3,0,7);pen.fill()
+      for(const j of [-1,0,1]){pen.beginPath();pen.arc(4*j,20-Math.abs(j),1.3,0,7);pen.fill()}}
+      pen.restore()
+    }
+    patch(-24,-2,48,12,6,'#f6ac25')
+    pen.translate(-3,-19);pen.rotate(.045*step)
+    for(const i of [-1,1]){oval(i*21,-21,9,9,fur);oval(i*21,-21,4,4,'#efad95')}
+    oval(0,0,30,26,fur)
+    pen.beginPath();pen.arc(0,-1,29,Math.PI,Math.PI*2);pen.lineWidth=4;pen.stroke();pen.lineWidth=2.5
+    for(const i of [-1,1]){
+      patch(i*29-5,-8,11,19,5,'#e94c29')
+      pen.fillStyle='#ffb49a';pen.beginPath();pen.ellipse(i*18,6,5,3,0,0,7);pen.fill()
+      oval(i*11-3,-3,1.6,2.4,'#102e42')
+      pen.fillStyle='white';pen.fillRect(i*11-4,-5,1.5,1.5)
+    }
+    pen.lineWidth=1.5
+    oval(-4,10,13,9,'#fffdf6');oval(-5,6,5,3,'#17334a')
+    pen.beginPath();pen.moveTo(-5,8);pen.lineTo(-5,12);pen.quadraticCurveTo(-2,16,1,11);pen.moveTo(-5,12);pen.quadraticCurveTo(-8,16,-11,11);pen.stroke()
+    pen.restore()
+  }
+  if(kind==='ufo'){
+    pen.fillStyle='#afffe899'
+    pen.beginPath()
+    pen.moveTo(x,26);pen.lineTo(x-59,124);pen.lineTo(x+59,124);pen.fill()
+    oval(x,19,23,16,'#86fbdd')
+    oval(x,30,50,10,'#a4a5fe')
+    for(const offset of [-28,0,28]) oval(x+offset,30,4,4,'#ffe572')
+  }
+  if(kind==='snow'){
+    const q=Math.min(1,p*3)
+    if(q<1) oval(420+(x-420)*q,56-34*Math.sin(q*Math.PI),15,15,'white')
+    else for(let i=0;i<10;i++) oval(x+Math.cos(i*2)*65*(p-.3),55+Math.sin(i*2)*60*(p-.3),6,6,'white')
+  }
+  if(kind==='hot'){
+    for(const side of [-1,1]) oval(x+side*42,24+12*Math.sin(p*26),5,9,'#9befff')
+  }
+  const center=kind==='bear'?74:kind==='quit'?210:x>210?x-112:x+112
+  pen.fillStyle='#fff6dc'
+  pen.beginPath()
+  pen.roundRect(center-59,35,118,43,12)
+  pen.fill()
+  pen.stroke()
+  pen.fillStyle='#133752'
+  pen.font='bold 18px system-ui'
+  pen.textAlign='center'
+  pen.fillText(translate(...labels[kind]),center,62,108)
+  pen.restore()
+}
+
+let sceneFrame
+function playScene(grade) {
+  cancelAnimationFrame(sceneFrame)
+  const start = performance.now()
+  const sliding = grade===2 || grade===3
+  const descriptions = [
+    ['小冻挥手打招呼','Chilly waves hello'],
+    ['小冻在喝咖啡','Chilly sips coffee'],
+    ['小冻端着热咖啡取暖','Chilly warms up with coffee'],
+    ['小冻在滑雪','Chilly goes skiing'],
+    ['小冻加速滑雪，腾空跳起','Chilly jumps on skis'],
+    ['小冻在暴雪里瑟瑟发抖','Chilly shivers in the blizzard'],
+    ['小冻冻成了冰块','Chilly freezes into an ice cube']
+  ]
+  const action = translate('点点小冻','Tap Chilly')
+  scene.setAttribute('aria-label',translate(...descriptions[grade+1])+' · '+action)
+  scene.title = action
+  let tapped = -Infinity
+  let direction = 1
+  scene.onclick = () => {
+    const now = performance.now()
+    if(now-tapped<160)return
+    taps=now-tapped<2000?taps+1:1
+    progressBadge('tap')
+    if(taps===5&&!reduced.matches){away=now;taps=0;notify(translate('下班！三秒后回来。','On strike for 3 seconds.'))}
+    surprise = ""
+    tapped = now
+    printSound(.055)
+    cancelAnimationFrame(sceneFrame)
+    paint(now)
+  }
+  scene.onkeydown = event => {
+    if (event.key === 'Enter' || event.key === ' ') {
+      event.preventDefault()
+      if (!event.repeat) scene.click()
+    }
+  }
+  function paint(now) {
+    const leaving=now-away<3000 && !reduced.matches
+    const t = reduced.matches ? 1.5 : (now-start)/1000
+    const elapsed = (now-tapped)/1000
+    const active = elapsed < 1.45
+    const progress = Math.min(1, elapsed/.78)
+    const pulse = reduced.matches ? 0 : Math.sin(Math.PI*progress)
+    pen.setTransform(4,0,0,4,0,112)
+    pen.clearRect(0,-28,420,156)
+    pen.save()
+    let x = surprise==="bear" && now-surpriseStart<3000 ? 198 : 210
+    let y = 70
+    let tilt = 0
+    let turn = 1
+    if (sliding) {
+      const phase=t*(grade===2 ? 1.08 : 1.8)
+      x+=(surprise==="bear" && now-surpriseStart<3000 ? 20 : 140)*Math.sin(phase)
+      turn=Math.cos(phase)>=0 ? 1 : -1
+      const jump=grade===3 ? Math.max(0,Math.cos(phase*2))**3 : 0
+      y-=jump*12
+      tilt=.16-.33*jump-.28*Math.pow(Math.sin(phase),12)
+      pen.fillStyle='#fff'
+      for(let i=0;i<14;i++) {
+        const age=(t*2+i/14)%1
+        pen.beginPath()
+        pen.arc(x-Math.sign(turn)*(24+age*56),122-Math.sin(age*Math.PI)*(8+i%5*4),3*(1-age),0,Math.PI*2)
+        pen.fill()
+      }
+    } else if(grade===5) {
+      y-=Math.max(0,1-t)*Math.abs(Math.sin(t*11))*20
+    } else if(grade===4) {
+      x+=Math.sin(t*39)*2
+    }
+    if(!leaving){
+      pen.fillStyle='#184b7740'
+      pen.beginPath()
+      pen.ellipse(x,121,(sliding?48:31)-pulse*9,5,0,0,Math.PI*2)
+      pen.fill()
+    }
+    if (sliding && progress<1 && !reduced.matches) {
+      const scale = 1-.36*Math.sqrt(pulse)
+      pen.translate(x,y+(70-y)*pulse-17*pulse)
+      pen.rotate(direction*2*Math.PI*progress)
+      pen.scale(scale,scale)
+      turn = direction
+      tilt *= 1-pulse
+    } else {
+      direction = turn
+      pen.translate(x,y-10*pulse)
+      tilt += (grade===4 ? .32 : .12)*pulse
+    }
+    if(leaving)pen.translate((x>210?1:-1)*320*Math.min(1,(now-away)/500,(3000-now+away)/500),0)
+    const age=(now-surpriseStart)/3000
+    const egg=grade>=0 && age<1 && !active ? surprise : ''
+    if (egg && !reduced.matches) {
+      const arc=Math.sin(Math.PI*age)
+      if(egg==='ufo') { pen.translate(0,-42*arc);pen.scale(1-.78*arc,1-.78*arc) }
+      if(egg==='fall') { pen.translate(0,15*arc);pen.rotate(1.52*arc);pen.scale(1-.33*arc,1-.33*arc) }
+      if(egg==='hot') pen.translate(0,-12*Math.abs(Math.sin(age*22)))
+      if(egg==='snow' && age>.33) pen.rotate(-.35*Math.sin((age-.33)*9))
+    }
+    if(egg==='quit') pen.globalAlpha=0
+    pen.scale(turn,1)
+    if(sliding){
+      pen.lineWidth=4
+      pen.strokeStyle='#133752'
+      pen.fillStyle='#ff733b'
+      pen.beginPath()
+      pen.moveTo(-51,50)
+      pen.lineTo(37,50)
+      pen.quadraticCurveTo(55,50,58,40)
+      pen.quadraticCurveTo(58,57,38,57)
+      pen.lineTo(-51,57)
+      pen.closePath()
+      pen.fill()
+      pen.stroke()
+    }
+    pen.translate(0,49)
+    pen.rotate(tilt)
+    pen.scale(.94,.94)
+    pen.translate(0,-49)
+    const freed = grade===5 && active
+    const freezing = grade===5 && !freed && t<.68
+    drawObserver(freed ? -1 : freezing ? 4 : grade, freezing ? 3*Math.sin(45*t) : 0,pen,t,pulse)
+    pen.restore()
+    if(egg) paintSurprise(egg,age,x,y)
+    if (active && !reduced.matches) {
+      for (let i=0;i<12;i++) {
+        const sign=i%2 ? 1 : -1
+        pen.save()
+        pen.translate(x+sign*(36+progress*(38+i*5)),78-50*pulse+progress*(i*8-40))
+        pen.rotate(sign*progress*7+i)
+        pen.globalAlpha=1-progress
+        pen.fillStyle=grade===5 ? '#9bf4ff' : i%3 ? '#fff' : '#ff813a'
+        const size=grade===5 ? 12 : 6
+        pen.fillRect(-size/2,-size/2,size,size)
+        pen.restore()
+      }
+    }
+    const nap=grade<0&&(quietHours||t>16)
+    if (!leaving&&(active || (grade<0 && t<3.5)||nap)) {
+      const reactions = [
+        ['嗨！','Hi!'],['干杯！','Cheers!'],['暖和了！','Toasty!'],
+        ['起飞！','Whee!'],['看我转！','360!'],['冻僵啦！','Brrr!'],['得救了！','Free!']
+      ]
+      const message = active ? translate(...reactions[grade+1]) : nap?'Z z z':action
+      const center = x>210 ? x-113 : x+113
+      pen.beginPath()
+      pen.roundRect(center-57,22,114,44,19)
+      pen.fillStyle='#fff9e7'
+      pen.fill()
+      pen.lineWidth=2.5
+      pen.strokeStyle='#133752'
+      pen.stroke()
+      pen.fillStyle='#133752'
+      pen.textAlign='center'
+      pen.font=english ? '25px Patrick,sans-serif' : '700 22px Happy,sans-serif'
+      pen.fillText(message,center,52,100)
+    }
+    if (leaving || egg || active || (!reduced.matches && (grade!==5 || t<1.2))) sceneFrame=requestAnimationFrame(paint)
+  }
+  paint(start)
+}
+reduced.addEventListener('change',()=>playScene(opened ? level : -1))
+function forecast(grade) {
+  playScene(grade)
+  byId('mercury').style.height=(grade<0?96:85-grade*15)+'%'
+  byId('degrees').textContent=grade<0?'0°C':'−'+temperatures[grade]+'°C' 
+  cancelAnimationFrame(frame)
+  document.body.dataset.cold = grade
+  document.querySelector('small').textContent = grade < 0 ? translate('小冻值班中','On duty') : translate(forecasts[grade],['Sunny','Cold breeze','Flurries','Snowfall','Blizzard','Polar night'][grade])
+  const ctx = skyLayer.getContext('2d')
+  skyLayer.width = innerWidth
+  skyLayer.height = innerHeight
+  if (grade < 1) return
+  const count = [0,8,44,115,260,96][grade]
+  const particles = Array.from({length:count},()=>({
+    x:Math.random()*innerWidth, y:Math.random()*innerHeight, r:.7+Math.random()*2.4
+  }))
+  let last = performance.now()
+  function render(now) {
+    const elapsed = Math.min(50,now-last)/1000
+    last = now
+    ctx.clearRect(0,0,skyLayer.width,skyLayer.height)
+    ctx.fillStyle = '#ffffffd9'
+    for (const flake of particles) {
+      flake.x = (flake.x + elapsed * (grade===4 ? 350 : grade===1 ? 105 : 14)*flake.r) % skyLayer.width
+      flake.y = (flake.y + elapsed * (grade===1 ? 0 : grade===4 ? 120 : 32)*flake.r) % skyLayer.height
+      ctx.beginPath()
+      ctx.ellipse(flake.x,flake.y,grade===1 ? 55 : grade===4 ? 3*flake.r : flake.r,flake.r,grade===4?.32:0,0,Math.PI*2)
+      ctx.fill()
+    }
+    if (!reduced.matches) frame=requestAnimationFrame(render)
+  }
+  render(last)
+}
+window.addEventListener('resize',()=>forecast(opened ? level : -1))
+const foil = document.querySelector('#foil')
+const mask = foil.getContext('2d',{willReadFrequently:true})
+let pointer = null
+let previous
+let travel = 0
+function resetFoil() {
+  pointer = null
+  cover.hidden = false
+  mask.globalCompositeOperation='source-over'
+  mask.fillStyle='#c4e0ed'
+  mask.fillRect(0,0,600,100)
+  mask.strokeStyle='#dfedf4'
+  mask.lineWidth=8
+  for(let x=-100;x<600;x+=20) {
+    mask.beginPath()
+    mask.moveTo(x,100)
+    mask.lineTo(x+70,0)
+    mask.stroke()
+  }
+  mask.fillStyle='#133752'
+  mask.font='bold 30px sans-serif'
+  mask.textAlign='center'
+  mask.fillText(translate('✦  刮一刮 / 点开答案  ✦','✦  Scratch or tap to reveal  ✦'),300,61)
+  mask.globalCompositeOperation='destination-out'
+}
+function reveal() {
+  if (opened) return
+  opened=true
+  countEvent('reveal')
+  progressBadge('read')
+  streak=level>=3?streak+1:0
+  surprise=rollSurprise()
+  surpriseStart=performance.now()
+  if(surprise) countEvent('egg')
+  pointer=null
+  cover.hidden=true
+  draw()
+  forecast(streak>=3?5:level)
+
+  save.textContent=translate('↓ 保存缆车票','↓ Save joke')
+  printSound(.08)
+}
+function position(event) {
+  const rect = foil.getBoundingClientRect()
+  return [(event.clientX-rect.left)*600/rect.width,(event.clientY-rect.top)*100/rect.height]
+}
+cover.onpointerdown = event => {
+  if (!event.isPrimary || event.button!==0) return
+  pointer=event.pointerId
+  cover.setPointerCapture(pointer)
+  previous=position(event)
+  travel=0
+}
+cover.onpointermove = event => {
+  if (pointer!==event.pointerId) return
+  const point=position(event)
+  travel+=Math.hypot(point[0]-previous[0],point[1]-previous[1])
+  mask.lineWidth=78
+  mask.lineCap='round'
+  mask.beginPath()
+  mask.moveTo(...previous)
+  mask.lineTo(...point)
+  mask.stroke()
+  previous=point
+  const pixels=mask.getImageData(0,0,600,100).data
+  let cleared=0
+  for(let i=3;i<pixels.length;i+=52) if(pixels[i]<100) cleared++
+  if (cleared>1800) reveal()
+}
+cover.onpointerup = event => {
+  if(pointer!==event.pointerId) return
+  pointer=null
+  if(travel<14) reveal()
+}
+cover.onpointercancel=()=>{pointer=null}
+cover.onclick=event=>{if(event.detail===0) reveal()}
+let coldBand=-1, remaining = []
+// Keep published gift IDs stable even for retired jokes.
+function selectable(i){
+  return language==='zh' ? !(i>=200&&i<216)&&![7,24,27,84,126].includes(i)
+    : ![8,9,28,42,56,70,92,93,94,95,96,97,98,99].includes(i)
+}
+function pickJoke(){
+  const pool=jokes.map((_,i)=>i).filter(i=>selectable(i)&&i!==idx&&(coldBand<0||Math.floor(i%6/2)===coldBand))
+  let choices=pool.filter(i=>remaining.includes(i))
+  if(!choices.length){
+    remaining=[...new Set([...remaining,...pool])]
+    choices=pool
+  }
+  const fresh=choices.filter(i=>i>=freshStart[language])
+  if(fresh.length&&(idx<freshStart[language]||Math.random()<.45))choices=fresh
+  const selected=choices[Math.floor(Math.random()*choices.length)]
+  remaining.splice(remaining.indexOf(selected),1)
+  return selected
+}
+function issue(requested){
+  surprise=''
+  countEvent('print')
+  updatePostLabels()
+  opened=false;resetFoil();forecast(-1);save.textContent=translate('↓ 保存谜面','↓ Save setup');idx=requested ?? pickJoke()
+  if(requested!==undefined) remaining=(remaining.length?remaining:jokes.map((_,i)=>i)).filter(i=>i!==idx)
+  try{localStorage.setItem('deck21-'+language,JSON.stringify(remaining))}catch{}
+
+level=idx%6;let d=new Date();time=d.toLocaleString('sv-SE');serial=String(+d).slice(-6);draw();
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){document.querySelector('#paper').animate([{transform:'translateY(-100%)'},{transform:'none'}],{duration:620,easing:'steps(22)'})}}
+const languageButton = document.querySelector('#language')
+const url = new URL(location.href)
+const shopUrl = new URL('./',url)
+window.addEventListener('hashchange',()=>{
+  if (location.hash.startsWith('#gift=')) location.reload()
+})
+let language = url.searchParams.get('lang')
+if (!['zh','en'].includes(language)) {
+  try { language = localStorage.getItem('bureau-language') } catch {}
+  if (!['zh','en'].includes(language)) language = navigator.language.startsWith('zh') ? 'zh' : 'en'
+}
+let english = language === 'en'
+let jokes = english ? englishJokes : chineseJokes
+const sessions = {}
+const translate = (zh,en) => english ? en : zh
+const byId = id => document.getElementById(id)
+const post = byId('post')
+const compose = byId('compose')
+const sender = byId('sender')
+const recipient = byId('recipient')
+const accept = byId('accept')
+const sendGift = byId('sendGift')
+const report = byId('report')
+const stats = byId('stats')
+const feedback = byId('feedback')
+const manual = byId('manual')
+const temperatures = [3,8,16,24,38,60]
+let replyTo = null
+let gift = null
+let statsData = {}
+try { statsData = JSON.parse(localStorage.getItem('chilly-v13')) || {} } catch {}
+function localDay() {
+  const now = new Date()
+  return new Date(+now-now.getTimezoneOffset()*60000).toISOString().slice(0,10)
+}
+function connectEnglishStats(projectUrl, publishableKey) {
+  const endpoint = new URL('/rest/v1/rpc/chilly_en_hit', projectUrl)
+  window.addEventListener('chilly:metric', ({detail}) => {
+    if (detail.language !== 'en') return
+    fetch(endpoint, {
+      method: 'POST',
+      headers: {apikey: publishableKey, 'Content-Type':'application/json'},
+      body: JSON.stringify({metric_name:detail.event}),
+      credentials: 'omit',
+      referrerPolicy: 'no-referrer',
+      keepalive: true
+    }).then(response=>{
+      if (!response.ok) console.warn('English stats unavailable', response.status)
+    }).catch(()=>{})
+  })
+}
+
+// Use the project's public reference and publishable key only.
+const statsProjectRef = 'iguvefogiypybfasdiqi'
+const statsPublishableKey = 'sb_publishable_5OmAd_qAXyjVKhMQHVB6og_eQc61XoI'
+if (/^[a-z0-9]{20}$/.test(statsProjectRef) && statsPublishableKey.startsWith('sb_publishable_')) {
+  connectEnglishStats('https://' + statsProjectRef + '.supabase.co', statsPublishableKey)
+}
+function countEvent(event) {
+  try { statsData = JSON.parse(localStorage.getItem('chilly-v13')) || statsData } catch {}
+  const daily = statsData[localDay()] ||= {}
+  daily[event] = (daily[event] || 0)+1
+  try { localStorage.setItem('chilly-v13',JSON.stringify(statsData)) } catch {}
+  window.dispatchEvent(new CustomEvent('chilly:metric',{detail:{event,language}}))
+}
+function showReport(){
+  byId('reportTitle').textContent=translate('本机营业记录','This browser’s activity')
+  byId('numbers').replaceChildren()
+  const days=Object.values(statsData)
+  const rows=[
+    ['visits','打开网页','Page opens'],['print','打印','Prints'],['reveal','揭晓','Reveals'],
+    ['copy','复制链接','Links copied'],['accept','签收','Gifts opened'],['reply','回寄链接','Replies copied'],
+    ['save','下载请求','Download requests'],['egg','彩蛋','Surprises']
+  ]
+  for(const [key,zh,en] of rows) {
+    const row=document.createElement('div')
+    const total=days.reduce((sum,day)=>sum+(day[key]||0),0)
+    row.textContent=translate(zh,en)
+    const values=document.createElement('b')
+    values.textContent=(statsData[localDay()]?.[key]||0)+' / '+total
+    row.append(values)
+    byId('numbers').append(row)
+  }
+  byId('scope').textContent=translate('今日 / 累计 · 仅本浏览器，按本地日期统计','Today / all time · This browser only, local dates')
+  report.showModal()
+}
+stats.onclick=showReport
+for(const close of document.querySelectorAll('.close')) close.onclick=()=>close.closest('dialog').close()
+function updatePostLabels(){
+  sendGift.textContent=replyTo ? translate('❄ 冻回去','❄ Freeze them back') : translate('✉ 寄明信片','✉ Send a card')
+  stats.textContent=translate('本机统计','My stats')
+  for(const close of document.querySelectorAll('.close')) close.setAttribute('aria-label',translate('关闭','Close'))
+}
+function cleanName(value) {
+  return (value||'').replace(/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/g,'').trim().slice(0,12)
+}
+function readGift() {
+  const fields=new URLSearchParams(location.hash.slice(1))
+  if(!fields.has('gift')) return null
+  const raw=fields.get('gift')
+  const from=cleanName(fields.get('from'))
+  const to=cleanName(fields.get('to'))
+  if(!/^\d{1,3}$/.test(raw)||Number(raw)>=jokes.length||!from||!to) return null
+  return {id:Number(raw),from,to}
+}
+function clearGiftHash(){
+  url.hash=''
+  try {history.replaceState(null,'',url)} catch {}
+}
+function receive(){
+  compose.hidden=true
+  accept.hidden=false
+  byId('postTitle').textContent=translate('你有一份冷空气待签收','A cold snap for you!')
+  byId('preview').textContent=gift.from+'  →  '+gift.to+'\n'+translate('预计降温 ','Forecast drop ')+temperatures[gift.id%6]+'°C'
+  accept.textContent=translate('签收寒潮','Open package')
+  postcard(gift ? gift.id : idx);post.showModal()
+}
+post.onclose=()=>{
+  if(gift) {
+    gift=null
+    clearGiftHash()
+    issue()
+  }
+}
+accept.onclick=async()=>{
+  if(!gift || accept.disabled) return
+  accept.disabled=true
+  const parcel=gift
+  post.classList.add('opening')
+  printSound(.2)
+  if(!reduced.matches) await new Promise(resolve=>setTimeout(resolve,340))
+  post.classList.remove('opening')
+  accept.disabled=false
+  if(!post.open || gift!==parcel)return
+  gift=null
+  clearGiftHash()
+  post.close()
+  replyTo=parcel
+  who.value=parcel.to
+  countEvent('accept')
+  issue(parcel.id)
+}
+let replying=false
+sendGift.onclick=()=>{
+  replying=!!replyTo
+  if(replying){
+    sender.value=replyTo.to
+    who.value=replyTo.from
+    replyTo=null
+    issue()
+  }
+  recipient.value=who.value
+  compose.hidden=false
+  accept.hidden=true
+  byId('postTitle').textContent=replying?translate('冻回去','Freeze them back'):translate('寄一股冷空气','Send a cold snap')
+  byId('preview').textContent=jokes[idx][0]
+  byId('fromText').textContent=translate('寄件人','From')
+  byId('toText').textContent=translate('收件人','To')
+  byId('privacy').textContent=translate('链接包含当前站点地址和双方昵称。若不想透露网址，请下载图片。','Links include this site address and both names. Save an image to omit the URL.')
+  byId('copyGift').textContent=translate('复制专属链接','Copy gift link')
+  feedback.textContent=''
+  manual.hidden=true
+  postcard(gift ? gift.id : idx);post.showModal()
+}
+byId('photo').onclick=async()=>{
+ if(!compose.reportValidity())return
+ await receiptFonts
+ draw();const card=document.createElement('canvas');card.width=1080;card.height=1350
+ const ctx=card.getContext('2d');ctx.scale(3,3)
+ ctx.fillStyle='#fff6dd';ctx.fillRect(0,0,360,450)
+ ctx.drawImage(byId('stamp'),0,0,360,130)
+ ctx.fillStyle=ink;ctx.textAlign='center'
+ ctx.font='bold 17px system-ui';ctx.fillText(cleanName(sender.value)+'  →  '+cleanName(recipient.value),180,165,305)
+ ctx.drawImage(ticket,0,468,1080,369,0,192,360,123)
+ ctx.font='bold 19px monospace';ctx.fillText('−'+temperatures[level]+'°C    /    CHILLY!',180,355)
+ ctx.font='14px monospace';ctx.fillText('M O U N T A I N   R E S O R T',180,394)
+ ctx.drawImage(byId('stamp'),0,0,584,9,0,440,360,10)
+ const link=document.createElement('a');link.href=card.toDataURL();link.download='Chilly-postcard.png';link.click()
+}
+compose.oninput=()=>{manual.hidden=true;feedback.textContent=''}
+compose.onsubmit=async event=>{
+  event.preventDefault()
+  const from=cleanName(sender.value),to=cleanName(recipient.value)
+  if(!from||!to){feedback.textContent=translate('请填写两个昵称','Enter both names');return}
+  const link=new URL(shopUrl)
+  link.searchParams.set('lang',language)
+  link.hash=new URLSearchParams({gift:idx,from,to}).toString()
+  who.value=to
+  draw()
+  manual.value=link.href
+  const wasReply=replying
+  try {
+    await navigator.clipboard.writeText(link.href)
+    feedback.textContent=translate('已复制，发给朋友吧！','Copied! Send it to a friend.')
+    countEvent('copy')
+    if(wasReply) countEvent('reply')
+    manual.hidden=false
+  } catch {
+    manual.hidden=false
+    manual.select()
+    feedback.textContent=translate('请长按或手动复制上方链接','Select and copy the link above')
+  }
+}
+
+function updateSoundLabel() {
+  const active = sound.getAttribute('aria-pressed') === 'true'
+  sound.textContent = active ? translate('音效 · 开','Sound on') : translate('音效 · 关','Sound off')
+}
+function localize() {
+  byId('daily').textContent=translate('☼ 今日限定','☼ Daily joke')
+  byId('club').textContent=translate('✧ 滑雪护照','✧ Ski pass')
+  document.documentElement.lang = translate('zh-CN','en')
+  const brand = translate('小冻营业中','Chilly!')
+  document.title = brand + translate(' · 小冻滑雪场',' · Mountain Resort')
+  document.querySelector('header span').lastChild.textContent = brand
+  languageButton.textContent = translate('EN','中文')
+  languageButton.setAttribute('aria-label', translate('Switch to English','切换到中文'))
+  document.querySelector('h1').innerHTML = translate('今天<em>冻</em>几度？','HOW <em>COLD</em> CAN YOU GO?')
+  document.querySelector('p').textContent = translate('刮开缆车票，看看这趟有多冷。','Scratch your lift pass to reveal the punchline.')
+  byId('photo').textContent=translate('下载无网址明信片','Save postcard without URL')
+  who.placeholder = translate('朋友的昵称（选填）','Name (optional)')
+  next.textContent = translate('↻ 再坐一趟','↻ Ride again')
+  cover.setAttribute('aria-label',translate('刮开或点击揭晓答案','Scratch or tap to reveal the punchline'))
+  document.querySelector('footer span').textContent = translate('小冻营业中　·　仅供娱乐，请勿据此增减衣物','Chilly! · Please dress for the actual weather.')
+  updateSoundLabel()
+  updatePostLabels()
+}
+languageButton.onclick = () => {
+  surprise=""
+  clearGiftHash()
+  sessions[language] = {idx,time,level,serial,remaining,opened,replyTo}
+  english = !english
+  language = english ? 'en' : 'zh'
+  jokes = english ? englishJokes : chineseJokes
+  url.searchParams.set('lang',language)
+  try { history.replaceState(null,'',url) } catch {}
+  try { localStorage.setItem('bureau-language',language) } catch {}
+  localize()
+
+  if (!sessions[language]) {
+    replyTo=null
+    remaining = deck()
+    idx = -1
+    issue()
+    return
+  }
+  ;({idx,time,level,serial,remaining,opened,replyTo} = sessions[language])
+  updatePostLabels()
+  resetFoil()
+  cover.hidden = opened
+  forecast(opened ? level : -1)
+  save.textContent = opened ? translate('↓ 保存缆车票','↓ Save joke') : translate('↓ 保存谜面','↓ Save setup')
+  draw()
+}
+const hour=new Date().getHours(),morning=hour>=6&&hour<11,quietHours=hour>=22||hour<6
+let streak=0,away=-Infinity,taps=0,toastTimer,run=0
+function deck(){
+ try{let a=JSON.parse(localStorage.getItem('deck21-'+language))
+ if(a===null){
+   const prev=JSON.parse(localStorage.getItem('deck15-'+language))
+   if(Array.isArray(prev)&&prev.length)a=prev.concat(jokes.map((_,i)=>i).slice(freshStart[language]))
+ }
+ if(Array.isArray(a)&&a.every(i=>Number.isInteger(i)&&jokes[i]))return a}catch{}
+ return []
+}
+remaining=deck()
+function notify(txt){
+ const el=byId('notice')
+ el.textContent=txt;el.hidden=false;clearTimeout(toastTimer)
+ toastTimer=setTimeout(()=>el.hidden=true,2300)
+}
+let marks={read:0,tap:0,cold:0,best:0}
+try{Object.assign(marks,JSON.parse(localStorage.getItem('chilly14')))}catch{}
+const goals=[
+ ['read',1,'初入冰窖','First frost','揭晓答案','Reveals'],
+ ['best',20,'冰箱常住人口','Fridge tenant','本次连续阅读纪录','Best session'],
+ ['read',100,'南极原住民','Polar local','累计阅读','Total reads'],
+ ['cold',10,'已失去人类笑点','Poker face','没笑次数','No laughs'],
+ ['tap',50,'小冻的好朋友','Best buds','点击小冻','Taps']]
+function progressBadge(key){
+ marks[key]++
+ if(key==='read')marks.best=Math.max(marks.best,++run)
+ for(const [k,n,z,e] of goals)if((k===key||k==='best'&&key==='read'&&run===20)&&marks[k]===n)notify('✧ '+translate(z,e))
+ try{localStorage.setItem('chilly14',JSON.stringify(marks))}catch{}
+}
+byId('daily').onclick=()=>{
+ const dailyId=freshStart[language]+Math.floor(Date.now()/86400000)%(jokes.length-freshStart[language])
+ if(idx!==dailyId){replyTo=null;printSound();issue(dailyId)}
+ notify(translate('今日限定 · 每天 UTC 零点更新','Daily special · 00:00 UTC'))
+}
+byId('club').onclick=()=>{
+ byId('bookTitle').textContent=translate('滑雪护照','Passport')+' · 2.2'
+ const band=byId('band')
+ band.setAttribute('aria-label',translate('下次抽取冷度','Next joke temperature'))
+ band.innerHTML=translate(['下次抽取 · 随机冷度','微凉 · −3 至 −8°C','滑雪 · −16 至 −24°C','极寒 · −38 至 −60°C'],['Next joke · Any chill','Cool · −3 to −8°C','Ski · −16 to −24°C','Polar · −38 to −60°C']).map((v,i)=>'<option value="'+(i-1)+'">'+v+'</option>').join('')
+ band.value=String(coldBand)
+ band.onchange=()=>{coldBand=Number(band.value)}
+ byId('badges').innerHTML=goals.map(([k,n,z,e,a,b])=>'<div class="'+(marks[k]>=n?'earned':'')+'">'+(marks[k]>=n?'🏅 ':'○ ')+translate(z,e)+'<small>'+translate(a,b)+' · '+Math.min(n,marks[k])+' / '+n+'</small></div>').join('')
+ const btn=byId('deadpan')
+ btn.disabled=!opened||marks.last===serial
+ btn.textContent=!opened?translate('先揭晓答案','Reveal a joke first'):btn.disabled?translate('已登记','Recorded'):translate('这条我没笑','I kept a straight face')
+ btn.onclick=()=>{marks.last=serial;progressBadge('cold');byId('book').close()}
+ byId('book').showModal()
+}
+function postcard(id){
+ const ctx=byId('stamp').getContext('2d')
+ ctx.save();ctx.scale(2,2);ctx.fillStyle='#e1f4f4';ctx.fillRect(0,0,292,105)
+ for(let i=0;i<292;i+=16){ctx.fillStyle=i%32?'#f3643b':'#236099';for(const y of [0,101])ctx.fillRect(i,y,10,4)}
+ ctx.fillStyle='#17446b';ctx.font='bold 14px monospace';ctx.fillText('CHILLY  /  AIR MAIL',13,29)
+ ctx.font='bold 28px Happy, Patrick, sans-serif';ctx.fillText(translate('北极来信','Polar post'),13,63)
+ ctx.font='14px monospace';ctx.fillText('−'+temperatures[id%6]+'°C   ·   CM–02',13,88)
+ ctx.translate(233,52);ctx.rotate(.085);ctx.fillStyle='#fffdf2';ctx.fillRect(-42,-42,84,84)
+ ctx.strokeStyle='#4279a7';ctx.setLineDash([2,3]);ctx.strokeRect(-40,-40,80,80);ctx.setLineDash([])
+ ctx.scale(.68,.68);drawObserver(id%6,0,ctx,1,0);ctx.restore()
+}
+
+localize()
+
+who.oninput=()=>draw();next.onclick=()=>{replyTo=null;printSound();issue()};save.onclick=async()=>{await receiptFonts;let a=document.createElement('a');a.download=translate('滑雪缆车票-','Cold-Joke-')+serial+'.png';draw(opened);a.href=ticket.toDataURL();draw();a.click();countEvent('save')}
+countEvent('visits')
+gift=readGift()
+if(gift) receive()
+else issue()
+
+// Repaint the bitmap when the handwriting fonts are available.
+const receiptFonts = Promise.allSettled([
+  document.fonts.load('400 18px Patrick','Cold joke'),
+  document.fonts.load('700 18px Happy',chineseJokes.flat().join(''))
+]).then(()=>{if(idx>=0)draw()})
+</script>
+<dialog id="gate" aria-labelledby="gateTitle">
+<canvas id="piste" aria-hidden="true"></canvas>
+<div id="gateTools"><button id="gateSound"></button><button id="gateLang"></button></div>
+<div id="poster">
+<div id="resort">❄　 MOUNTAIN RESORT　 ❄</div>
+<div id="gateTitle">CHILLY<span>!</span></div>
+<div id="tagline"></div>
+</div>
+<button id="admit"><span id="admitText"></span><strong>➜</strong></button>
+<div id="disclaimer"></div>
+</dialog>
+<script src="arrival.js"></script></html>
